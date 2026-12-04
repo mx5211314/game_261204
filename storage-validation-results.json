@@ -1,0 +1,15 @@
+{
+  "checkedOn": "2026-12-04",
+  "passed": true,
+  "runtime": "Node with injected memory driver",
+  "noDomRequired": true,
+  "legacyFirstLevelRestored": true,
+  "separateOrdersPreserved": true,
+  "thirdOrderSavedSeparately": true,
+  "fixedCellCorruptionRejected": true,
+  "oldSecondRevisionRejected": true,
+  "obsoleteSaveKept": true,
+  "completionRevisionChecked": true,
+  "storageErrorsSurfaced": true,
+  "realPlatformStorageTested": false
+}

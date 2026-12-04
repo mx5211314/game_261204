@@ -1,0 +1,40 @@
+{
+  "id": "history-summary-direction-v3-v2-v2",
+  "recordedOn": "2026-12-03",
+  "approvalDate": null,
+  "source": "用户提供的历史要点",
+  "summary": "三项提案已通过，已同意制作第一关完整试玩；原批准时间与逐字原话未提供。",
+  "approved": [
+    {
+      "id": "gameplay",
+      "version": "V3"
+    },
+    {
+      "id": "visual",
+      "version": "V2"
+    },
+    {
+      "id": "delivery",
+      "version": "V2"
+    }
+  ],
+  "scope": "首关 V3 已在对话中通过，第二关 V1 已制作供实际体验；广告和平台发布尚未开始。",
+  "conversationDecisions": [
+    {
+      "id": "conversation-2026-12-04-firstplay-v3",
+      "recordedOn": "2026-12-04",
+      "source": "当前用户对话原文",
+      "quote": "可以的 可以继续下一关的设计了 或者说你觉得还有没有更好的优化？",
+      "accepted": {
+        "id": "firstplay",
+        "version": "V3"
+      },
+      "authorized": "继续第二关设计制作，并改善操作体验",
+      "doesNotApprove": [
+        "第二关成品验收",
+        "广告接入",
+        "平台发布"
+      ]
+    }
+  ]
+}

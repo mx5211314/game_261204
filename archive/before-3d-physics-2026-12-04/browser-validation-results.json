@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-04",
+  "environment": "Edge / Playwright 隔离无头上下文 / CDP 原生触摸",
+  "checks": [
+    "空箱开局，四件物品全部待装",
+    "四件物品各连续旋转四次，状态和图案回到完整一圈",
+    "竖伞完整显示、拖入最右列、按钮取出、拖回待装、撤销、续玩和触摸取消",
+    "偏心抓取准确，碰撞和越界回弹且不计步",
+    "四次放入通关、合盖胶带运单、结果续玩和重玩",
+    "五种尺寸无横向溢出，物品堆边缘重叠且拿取热区至少44px，实录纵向滚动",
+    "审核台默认首关待审；审批校验、退回保存、恢复审核、通过和导出在隔离上下文通过",
+    "直接打开本地HTML可键盘装入并刷新续玩",
+    "桌面鼠标拖入、旋转一次、取出与撤销、暂停 Escape、重开取消与确认"
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "content": [
+        320,
+        671
+      ],
+      "controlsBottom": 659.1875,
+      "controlsRequireScroll": true,
+      "targetsAtLeast44": true,
+      "trayTargetsOverlap": true,
+      "centersReachable": true,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "content": [
+        360,
+        740
+      ],
+      "controlsBottom": 693.5,
+      "controlsRequireScroll": false,
+      "targetsAtLeast44": true,
+      "trayTargetsOverlap": true,
+      "centersReachable": true,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "content": [
+        390,
+        844
+      ],
+      "controlsBottom": 764,
+      "controlsRequireScroll": false,
+      "targetsAtLeast44": true,
+      "trayTargetsOverlap": true,
+      "centersReachable": true,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "content": [
+        430,
+        932
+      ],
+      "controlsBottom": 852,
+      "controlsRequireScroll": false,
+      "targetsAtLeast44": true,
+      "trayTargetsOverlap": true,
+      "centersReachable": true,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "content": [
+        1440,
+        1000
+      ],
+      "controlsBottom": 892,
+      "controlsRequireScroll": false,
+      "targetsAtLeast44": true,
+      "trayTargetsOverlap": true,
+      "centersReachable": true,
+      "imagesLoaded": true
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [],
+  "physicalDeviceAcceptance": false,
+  "firstplay": "pending",
+  "browserVersion": "158.0.4370.45",
+  "verticalUmbrella": {
+    "hitWidth": 56.25,
+    "artWidth": 54.404876708984375,
+    "artHeight": 187.64346313476562,
+    "contained": true
+  },
+  "scrolledTouch": {
+    "viewport": [
+      320,
+      568
+    ],
+    "scrollY": 87,
+    "placed": [
+      3,
+      0
+    ]
+  },
+  "screenshots": [
+    "initial-360.png",
+    "vertical-umbrella-360.png",
+    "completed-360.png",
+    "review-390.png"
+  ],
+  "passed": true
+}

@@ -1,0 +1,24 @@
+{
+  "checkedOn": "2026-12-04",
+  "method": "内置浏览器UI操作与DOM只读检查",
+  "passed": true,
+  "isolatedTestOrigin": "http://127.0.0.1:60256",
+  "checks": [
+    "第二关放入蛋糕后刷新恢复",
+    "刷新后撤销历史可用并恢复七件",
+    "书旋转一次并在切关后保留",
+    "首关与第二关摆放各自保存",
+    "小相机从3D托盘直接拖入纸箱",
+    "正式订单列表仍仅两关",
+    "第三关待审且三项审核未勾选",
+    "七件预览图无加载失败",
+    "参考解法可展开和折叠",
+    "320、390及1280像素宽度无页面横向溢出",
+    "原发布通过状态和附加意见保留"
+  ],
+  "pageErrorLogs": [],
+  "userReviewsChangedByTest": false,
+  "physicalDeviceAcceptance": false,
+  "platformRuntimeTested": false,
+  "fullLegacyBrowserSuitesRerun": false
+}

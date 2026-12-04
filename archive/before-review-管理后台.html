@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>关卡管理 · 快递站</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="管理导航">
+    <div class="brand">快递站<span>管理后台</span></div>
+    <div class="nav-label">内容管理</div>
+    <nav>
+      <a class="nav-link active" href="管理后台.html" aria-current="page">关卡管理<span id="navCount">6</span></a>
+      <a class="nav-link" href="index.html" target="_blank" rel="noopener">玩法方案</a>
+      <a class="nav-link" href="game.html" target="_blank" rel="noopener">试玩预览</a>
+    </nav>
+    <div class="workspace-note"><span class="connection-dot" aria-hidden="true"></span>本地工作区</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar"><span>快递站别爆仓<span class="separator">/</span><span class="breadcrumb-current">内容管理</span></span><span class="environment">本地样例</span></header>
+    <main>
+      <div class="page-heading">
+        <div><h1>关卡管理</h1><p>配置关卡规则、难度与启用状态。</p></div>
+        <div class="heading-actions"><button class="button" id="exportBtn" type="button">导出列表</button><button class="button primary" id="newBtn" type="button">新建关卡</button></div>
+      </div>
+
+      <section class="level-section" aria-label="关卡列表">
+        <div class="status-filters" role="group" aria-label="按状态筛选">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部<span id="count-all">6</span></button>
+          <button class="filter" type="button" data-filter="live" aria-pressed="false">已启用<span id="count-live">3</span></button>
+          <button class="filter" type="button" data-filter="review" aria-pressed="false">待审核<span id="count-review">1</span></button>
+          <button class="filter" type="button" data-filter="draft" aria-pressed="false">草稿<span id="count-draft">1</span></button>
+          <button class="filter" type="button" data-filter="paused" aria-pressed="false">已停用<span id="count-paused">1</span></button>
+        </div>
+        <div class="list-toolbar">
+          <label class="search-label"><span class="sr-only">搜索关卡名称或编号</span><input id="search" type="search" placeholder="搜索关卡名称或编号" autocomplete="off"></label>
+          <label class="sort-label">排序<select id="sort"><option value="recent">最近更新</option><option value="rate">通关率从低到高</option><option value="plays">试玩次数从高到低</option></select></label>
+        </div>
+        <p class="scroll-hint">左右滑动表格查看状态和操作</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="关卡数据表，可横向滚动">
+          <table><caption class="sr-only">关卡配置及样例试玩数据</caption>
+            <colgroup><col class="col-name"><col class="col-rule"><col class="col-status"><col class="col-number"><col class="col-number"><col class="col-date"><col class="col-action"></colgroup>
+            <thead><tr><th scope="col">关卡</th><th scope="col">规则 / 难度</th><th scope="col">状态</th><th class="numeric" scope="col">试玩次数</th><th class="numeric" scope="col">通关率</th><th scope="col">更新时间</th><th scope="col" class="action-heading">操作</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden><p>没有符合条件的关卡</p><button type="button" class="text-button" id="clearFilters">清除筛选</button></div>
+        </div>
+        <div class="list-footer"><span id="rowCount" aria-live="polite">共 6 个关卡</span><span id="saveStatus" role="status">更改保存在当前浏览器</span></div>
+      </section>
+      <p class="data-note">当前为本地管理页，试玩数据为样例。启用或停用仅修改本地状态，不会发布到游戏平台。</p>
+      <noscript><p>请启用 JavaScript 以查看和管理本地关卡。</p></noscript>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editorTitle" aria-describedby="editorNote">
+    <form id="editorForm">
+      <div class="dialog-heading"><h2 id="editorTitle">新建关卡</h2><button class="close-button" id="closeEditor" type="button" aria-label="关闭编辑窗口">×</button></div>
+      <div class="form-content">
+        <div class="field"><label for="levelName">关卡名称<span class="required" aria-hidden="true"> *</span></label><input id="levelName" name="name" maxlength="32" autocomplete="off" required placeholder="输入关卡名称"></div>
+        <div class="field"><label for="levelRule">玩法规则</label><input id="levelRule" name="rule" maxlength="48" autocomplete="off" placeholder="例如：易碎品保护"></div>
+        <div class="form-row"><div class="field"><label for="levelDifficulty">难度</label><select id="levelDifficulty" name="difficulty"><option value="基础">基础</option><option value="进阶">进阶</option><option value="挑战">挑战</option></select></div><div class="field"><label for="levelStatus">状态</label><select id="levelStatus" name="status"><option value="draft">草稿</option><option value="review">待审核</option><option value="live">已启用</option><option value="paused">已停用</option></select></div></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="editor-note" id="editorNote">保存后仅更新此浏览器中的关卡配置。</p>
+      </div>
+      <div class="dialog-actions"><button class="button" id="cancelEditor" type="button">取消</button><button class="button primary" type="submit">保存关卡</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

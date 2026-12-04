@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+validation-third-flat.html
+third-level-browser-results.cjs

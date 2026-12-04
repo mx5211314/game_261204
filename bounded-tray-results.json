@@ -1,0 +1,192 @@
+{
+  "feature": "固定托盘尺寸、两层容量与直接拾取",
+  "checks": [
+    "4、7、10件及四个朝向均在固定两层内，超出数量或体积会阻止配置",
+    "3D模式4/7/10件在320、390、430px屏幕尺寸相同，旋转、拿出与撤销不扩容，十个实体可逐层直接拾取",
+    "平面模式4/7/10件在320、390、430px屏幕尺寸相同，旋转、拿出与撤销不扩容，十个实体可逐层直接拾取"
+  ],
+  "layouts": [
+    {
+      "physical": true,
+      "count": 4,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 284,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 4,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 342,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 4,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 382,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 7,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 284,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 7,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 342,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 7,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 382,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 10,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 284,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 10,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 342,
+      "mode": "3d"
+    },
+    {
+      "physical": true,
+      "count": 10,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 382,
+      "mode": "3d"
+    },
+    {
+      "physical": false,
+      "count": 4,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 272,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 4,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 330,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 4,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 370,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 7,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 272,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 7,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 330,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 7,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 370,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 10,
+      "width": 284,
+      "height": 174,
+      "scrollWidth": 320,
+      "viewport": 320,
+      "trayScrollWidth": 272,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 10,
+      "width": 342,
+      "height": 198,
+      "scrollWidth": 390,
+      "viewport": 390,
+      "trayScrollWidth": 330,
+      "mode": "2d"
+    },
+    {
+      "physical": false,
+      "count": 10,
+      "width": 382,
+      "height": 222,
+      "scrollWidth": 430,
+      "viewport": 430,
+      "trayScrollWidth": 370,
+      "mode": "2d"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-04",
+  "feature": "True 3D rigid-body tray",
+  "checks": [
+    "四件真实 3D 模型、重力与刚体碰撞运行，静止后进入休眠",
+    "晃动施加真实冲量，物件位置与三轴朝向变化，落稳且不计装箱步数",
+    "四件均可从名称按钮选中并连续旋转一圈，3D 与装箱朝向同步",
+    "原生触摸在托盘内抓取、抬起、放下，物理重排不计步",
+    "原生触摸可从 3D 托盘拖入，偏心抓取落点准确；取消和碰撞回弹不改存档",
+    "拿出和撤销同步增减物理实体，暂停冻结模拟，继续后可再晃动",
+    "长伞转竖后可真实触摸拖入最右列、拖回托盘并再次装入",
+    "四步通关、封箱、刷新结果与重玩，物理世界无重复或残留实体",
+    "七种屏幕无横向溢出，物品名称按钮至少 44px，过矮窗口可滚动",
+    "名称快捷按钮支持键盘选中、落点预览与 Enter 放入",
+    "连续七次随机晃动无越界、数值异常或实体丢失，最终可落稳",
+    "桌面鼠标可直接命中 3D 物件并拖入纸箱",
+    "首关对话验收与第二关审核独立；勾选校验、退回意见、刷新、重审及导出可用（隔离测试）",
+    "运行中丢失 WebGL 上下文时自动回到平面玩法，当前进度仍可继续",
+    "3D 不可用时保留平面装箱、选择与旋转",
+    "双击本地 HTML 可加载内置 3D 引擎，不依赖 CDN 或服务器",
+    "减少动态效果设置下降低晃动强度，物理与交互仍可使用"
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "scrollWidth": 320,
+      "controlsBottom": 707.1875,
+      "scroll": true,
+      "canvas": [
+        284,
+        148
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "scrollWidth": 360,
+      "controlsBottom": 729.1875,
+      "scroll": true,
+      "canvas": [
+        324,
+        168
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "scrollWidth": 360,
+      "controlsBottom": 738.5,
+      "scroll": false,
+      "canvas": [
+        324,
+        168
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "controlsBottom": 810,
+      "scroll": false,
+      "canvas": [
+        342,
+        178
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "scrollWidth": 430,
+      "controlsBottom": 892,
+      "scroll": false,
+      "canvas": [
+        382,
+        199
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "scrollWidth": 1440,
+      "controlsBottom": 932,
+      "scroll": false,
+      "canvas": [
+        382,
+        199
+      ],
+      "chips44": true,
+      "finite": true
+    },
+    {
+      "viewport": [
+        800,
+        500
+      ],
+      "scrollWidth": 800,
+      "controlsBottom": 853,
+      "scroll": true,
+      "canvas": [
+        382,
+        199
+      ],
+      "chips44": true,
+      "finite": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "physicalDeviceAcceptance": false,
+  "browserVersion": "158.0.4370.45",
+  "passed": true,
+  "entrypoint": "layout-validation-results.json",
+  "currentReport": "physics3d-validation-results.json",
+  "ordersReport": "orders-browser-results.json"
+}

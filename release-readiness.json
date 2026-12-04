@@ -1,0 +1,207 @@
+{
+  "checkedOn": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "version": "0.4.0",
+  "stage": "browser-prototype-release-preparation",
+  "playableLevels": 3,
+  "secondLevelUserAcceptance": "pending",
+  "thirdLevel": "design-approved-pending-gameplay-acceptance",
+  "staticRuntimeFiles": [
+    {
+      "file": "game.html",
+      "bytes": 7452
+    },
+    {
+      "file": "game.js",
+      "bytes": 39092
+    },
+    {
+      "file": "game.css",
+      "bytes": 25991
+    },
+    {
+      "file": "puzzle-rules.js",
+      "bytes": 9592
+    },
+    {
+      "file": "parcel-storage.js",
+      "bytes": 3428
+    },
+    {
+      "file": "tray-layout.js",
+      "bytes": 3533
+    },
+    {
+      "file": "vendor/pile3d.bundle.js",
+      "bytes": 601801
+    },
+    {
+      "file": "vendor/THREE-LICENSE.txt",
+      "bytes": 1081
+    },
+    {
+      "file": "vendor/CANNON-ES-LICENSE.txt",
+      "bytes": 1125
+    },
+    {
+      "file": "assets/blocks.svg",
+      "bytes": 511
+    },
+    {
+      "file": "assets/books.svg",
+      "bytes": 518
+    },
+    {
+      "file": "assets/cake.svg",
+      "bytes": 2021
+    },
+    {
+      "file": "assets/camera.svg",
+      "bytes": 755
+    },
+    {
+      "file": "assets/gift.svg",
+      "bytes": 1550
+    },
+    {
+      "file": "assets/icepack.svg",
+      "bytes": 822
+    },
+    {
+      "file": "assets/lamp.svg",
+      "bytes": 934
+    },
+    {
+      "file": "assets/parcel-mark.svg",
+      "bytes": 244
+    },
+    {
+      "file": "assets/proposal-lamp.svg",
+      "bytes": 934
+    },
+    {
+      "file": "assets/proposal-thermos.svg",
+      "bytes": 773
+    },
+    {
+      "file": "assets/shoes.svg",
+      "bytes": 1047
+    },
+    {
+      "file": "assets/thermos.svg",
+      "bytes": 773
+    },
+    {
+      "file": "assets/umbrella.svg",
+      "bytes": 1312
+    }
+  ],
+  "staticRuntimeBytes": 705289,
+  "platformProjects": [],
+  "firstPlatform": null,
+  "recommendedFirstPlatform": "douyin",
+  "developerSubject": "individual",
+  "subjectConfirmedOn": "2026-12-04",
+  "subjectConfirmation": "用户确认：纯个人，有微信和抖音号",
+  "existingSocialAccounts": {
+    "wechat": true,
+    "douyin": true
+  },
+  "developerAccountStatus": "not-verified",
+  "developerAuthenticationSchedule": "deferred-until-account-dependent-integration",
+  "localDevelopmentBlockedByAccount": false,
+  "releaseRouteReview": {
+    "version": "V1",
+    "status": "approved-with-feedback",
+    "observedOn": "2026-12-04",
+    "displayedDecisionTime": "12/04 15:43",
+    "source": "实际读取审核台已通过记录及附加意见",
+    "feedback": "那啥我现在登陆不上抖音个人开发平台 这步能不能往后稍稍\n还是说必须有这步？  因为我开着代理 所以进不去",
+    "response": "可以后置认证，先完善游戏、准备适配代码及材料；依赖真实账号的联调、提审与广告开通时再核实身份和权限"
+  },
+  "platformAccountVerified": false,
+  "douyinPersonalAdSettlementDocumented": true,
+  "accountAdEligibilityVerified": false,
+  "physicalDeviceAcceptance": false,
+  "platformSubmission": false,
+  "publicRelease": false,
+  "adsIntegrated": false,
+  "newCashSpendingThisTurnCny": 0,
+  "zeroCostPublicReleaseVerified": false,
+  "existingBrowserResults": [
+    {
+      "file": "bounded-tray-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": null
+    },
+    {
+      "file": "orders-browser-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": false
+    },
+    {
+      "file": "physics3d-validation-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": false
+    }
+  ],
+  "pending": [
+    "第二关V2用户成品体验验收",
+    "第三关《出门露营》V1成品用户体验验收",
+    "目标平台画布UI、触摸与生命周期适配",
+    "实体手机与目标小游戏运行环境验收",
+    "广告资格、SDK接入、结算和收入验证",
+    "按目标平台核实资质、备案、提审与实际费用"
+  ],
+  "notes": [
+    "第三关设计于2026-12-04 18:10北京时间在审核台通过，原始导出见archive/third-design-approval-2026-12-04.md",
+    "第三关已制作成可玩版本，设计批准不代表成品体验验收通过",
+    "3D与平面兼容模式在独立隔离浏览器测试；模拟不等同于实体手机或平台验收",
+    "2D兼容测试使用临时validation-third-flat.html，交付页面不含临时测试资源",
+    "完整规则npm run check已通过；遗留浏览器全量套件未在本轮重新运行",
+    "开发者个人认证继续后置；无平台工程、登录、AppID、真实广告SDK或收入验证",
+    "本轮新增现金支出0元，正式发布与广告能否全程免费未验证"
+  ],
+  "thirdLevelProposal": {
+    "version": "V1",
+    "title": "出门露营",
+    "designApproval": "approved",
+    "designApprovalTime": "2026-12-04T10:10:01.445Z",
+    "gameplayAcceptance": "pending",
+    "newItems": [
+      "thermos",
+      "lamp"
+    ],
+    "fixedCells": 1,
+    "movableItems": 7,
+    "flatPreviewReady": true,
+    "rulesValidated": true,
+    "referencePackingOrdersVerified": 5040,
+    "minimumMoves": 8,
+    "threeDimensionalModelsBuilt": true,
+    "playable": true,
+    "rulesReport": "third-level-rules-results.json",
+    "browserReport": "third-level-browser-results.json",
+    "deviceAcceptance": false
+  },
+  "platformPreparation": {
+    "rulesFactoryReady": true,
+    "fixedCellRulesReady": true,
+    "injectedStorageReady": true,
+    "browserAndPhysicalTrayConnected": true,
+    "previousSaveKeysKept": true,
+    "canvasUiPorted": false,
+    "touchPlatformPorted": false,
+    "platformLifecycleConnected": false,
+    "targetSdkProjectGenerated": false,
+    "accountRequiredForCurrentWork": false
+  },
+  "latestBrowserValidation": {
+    "file": "third-level-browser-results.json",
+    "passed": true,
+    "automatedFullLegacySuitesRerun": false,
+    "simulatedBrowserChecksRun": true,
+    "physicalDeviceAcceptance": false,
+    "platformRuntimeTested": false
+  }
+}

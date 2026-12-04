@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee3"><meta name="color-scheme" content="light">
+  <title>就差这一件 · 第一单</title>
+  <link rel="icon" href="assets/parcel-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css"><script src="puzzle-rules.js" defer></script><script src="vendor/pile3d.bundle.js" defer></script><script src="game.js" defer></script>
+</head>
+<body>
+<main class="game-shell" id="gameShell">
+  <header class="topbar"><a class="back-link" href="管理后台.html#firstplay" aria-label="返回方案审核台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a><a class="game-name" href="管理后台.html#firstplay">就差这一件</a><button class="icon-button" type="button" id="pauseBtn" aria-label="暂停，查看操作"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></header>
+  <section class="order-heading"><div class="order-eyebrow"><span>ORDER 001</span><span class="order-count" id="moveCount">0 步</span></div><h1>从空箱开始<span>。</span></h1><p>四件物品，怎么摆才能一箱装下？</p></section>
+  <div class="customer-note"><span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h6M8 16h4"/></svg></span><span class="note-label">客户备注</span><span>蛋糕、礼盒、鞋盒和长柄伞，一箱带走。</span></div>
+  <section class="play-area" aria-label="打包操作区">
+    <div class="carton" id="carton">
+      <div class="carton-rim" aria-hidden="true"></div><div class="carton-inner-shadow" aria-hidden="true"></div>
+      <div class="packing-grid" id="packingGrid" role="group" aria-label="四行四列空纸箱，从下方拖入物品" aria-describedby="keyboardHelp"><span class="empty-box-hint" id="emptyBoxHint" aria-hidden="true">把下方物品拖进来</span><div class="drop-preview" id="dropPreview" hidden aria-hidden="true"></div></div>
+      <div class="carton-edge" aria-hidden="true"></div><span class="box-print" aria-hidden="true">PACK WITH CARE</span>
+      <div class="box-flap flap-left" aria-hidden="true"></div><div class="box-flap flap-right" aria-hidden="true"></div><div class="seal-tape" aria-hidden="true"></div>
+      <div class="shipping-label" aria-hidden="true"><span class="shipping-logo">一箱刚刚好</span><span class="shipping-route">NO. 001 / 已封箱</span><span class="barcode"></span><span class="shipping-bottom">小心轻放 · 送往好心情</span></div>
+    </div>
+    <div class="last-piece-heading"><h2 id="trayHeading">待装物品</h2><div class="pile-tools"><span id="targetState">4 件待装 · 拿起再整理</span><button class="shake-button" type="button" id="shakeBtn" title="翻动物品堆，不计装箱步数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10c0 5 2 8 7 8s7-3 7-8M4 9c4 2 12 2 16 0M7 4 5 6m12-2 2 2M3 16l-1 2m19-2 1 2"/></svg>晃一晃</button></div></div>
+    <div class="waiting-area" id="waitingArea" role="group" aria-label="待装物品堆，点露出的物件拿起，也可把箱内物品拖回这里"><span class="packed-note" id="packedNote" hidden>都装进去了</span></div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite">拖起物件放进纸箱；被挡住时，点下方名称选中。</p>
+  </section>
+  <nav class="play-controls" aria-label="游戏操作"><button type="button" id="rotateBtn" disabled title="先选中一件物品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg><span>旋转</span><kbd>R</kbd></button><button type="button" id="takeOutBtn" disabled title="将选中的箱内物品放回待装区"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v7h14v-7M12 16V4m-5 5 5-5 5 5"/></svg><span>拿出来</span></button><button type="button" id="undoBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6-5 5 5 5M4 11h10a6 6 0 0 1 6 6"/></svg><span>撤销</span><kbd>Z</kbd></button><button type="button" id="resetBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1 .6 7M4 4v6h6"/></svg><span>重来</span></button></nav>
+  <p class="gentle-note" id="gentleNote">慢慢来，没有倒计时。</p>
+  <section class="result" id="result" aria-labelledby="resultTitle" hidden><div class="result-divider"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span></span></div><h2 id="resultTitle">一箱，刚刚好。</h2><p id="resultText"></p><div class="result-actions"><button type="button" id="replayBtn">再装一次</button><a href="管理后台.html#firstplay">回审核台验收</a></div><p class="result-footnote">第一关体验 · 后续关卡等待你的验收</p></section>
+  <p class="sr-only" id="keyboardHelp">所有物品都可按 R 顺时针旋转 90 度，Z 撤销。待装物品按 Enter 显示落点，方向键调整，Enter 放下，Escape 取消。箱内物品可用方向键移动，也可使用拿出来按钮。可以点选物品后点击箱内目标位置。</p>
+</main>
+<div class="overlay" id="pauseOverlay" hidden><section class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><span class="dialog-eyebrow">TAKE YOUR TIME</span><h2 id="pauseTitle">不着急，慢慢装。</h2><p>从下方拖入物品，四件都装好就封箱。<br>每件都可旋转，箱内物品也可拿出来重摆。</p><p class="dialog-detail">四件物品开局全部可见。没有倒计时，也没有广告。</p><button type="button" id="resumeBtn">继续打包</button><button type="button" class="hint-button" id="hintBtn">给我一点提示</button><a href="管理后台.html#firstplay">返回审核台</a></section></div>
+<div class="overlay" id="resetOverlay" hidden><section class="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><span class="dialog-eyebrow">START AGAIN</span><h2 id="resetTitle">重新摆一次？</h2><p>这一单会回到最初的摆放。</p><button type="button" id="confirmReset">重新开始</button><button type="button" class="hint-button" id="cancelReset">继续这一单</button></section></div>
+<noscript>此试玩需要启用 JavaScript。无需登录，所有资源都在本地。</noscript>
+</body>
+</html>

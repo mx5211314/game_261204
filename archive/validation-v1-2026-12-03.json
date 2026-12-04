@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-03",
+  "environment": "本机 Edge / Playwright / 隔离无头上下文",
+  "ruleCheck": {
+    "passed": true,
+    "minimumActions": 3,
+    "statesChecked": 103
+  },
+  "browserChecks": [
+    "碰撞位置标红并回弹，不增加步数",
+    "拖出纸箱回弹",
+    "旋转检查占位，撤销恢复朝向",
+    "方形物件不出现无效旋转",
+    "有效落点预览吸附，刷新恢复摆放和撤销历史",
+    "待装雨伞可横竖切换且有44px触摸宽度",
+    "触摸取消清理拖影并还原状态",
+    "键盘可完成新版摆放并封箱",
+    "已通关刷新保留结果，重玩恢复初始关卡",
+    "存储写入失败仍可玩，明确提示刷新不保留",
+    "损坏存档安全回到完整初始关卡",
+    "直接打开本地 HTML 可操作并保存新摆放",
+    "五种桌面手机尺寸无横向溢出且主要操作可见",
+    "首关审批校验、退回保存、重新审核、通过和导出通过；历史批准不覆盖后续决定",
+    "最终补验：小屏存储异常提示可见，恢复保存后清除警告；暂停提示和 Escape 可用；全新审核记录保持待验收"
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "content": [
+        320,
+        568
+      ],
+      "controlBottom": 556,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "content": [
+        360,
+        740
+      ],
+      "controlBottom": 694,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "content": [
+        390,
+        844
+      ],
+      "controlBottom": 801,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "content": [
+        430,
+        932
+      ],
+      "controlBottom": 841,
+      "imagesLoaded": true
+    },
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "content": [
+        1440,
+        1000
+      ],
+      "controlBottom": 877,
+      "imagesLoaded": true
+    }
+  ],
+  "pageErrors": [],
+  "failedResponses": [],
+  "directions": "approved-from-user-provided-history",
+  "firstplay": "pending",
+  "physicalDeviceAcceptance": false
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "passed": true,
+  "firstLevelUserAccepted": true,
+  "secondLevelUserAccepted": false,
+  "reports": {
+    "orders": "orders-browser-results.json",
+    "physics": "physics3d-validation-results.json",
+    "rules": "second-level-rules-results.json"
+  }
+}

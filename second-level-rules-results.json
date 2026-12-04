@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-04",
+  "passed": true,
+  "levelId": 2,
+  "revision": 2,
+  "board": [
+    5,
+    4
+  ],
+  "itemCount": 7,
+  "newItems": [
+    "books",
+    "camera",
+    "blocks"
+  ],
+  "occupiedCells": 20,
+  "initialPacked": 0,
+  "minimumMoves": 8,
+  "unrotatedStates": 339,
+  "verifiedPackingOrders": 5040,
+  "solution": [
+    [
+      "cake",
+      0,
+      0
+    ],
+    [
+      "gift",
+      2,
+      0
+    ],
+    [
+      "umbrella",
+      1,
+      2
+    ],
+    [
+      "blocks",
+      0,
+      2
+    ],
+    [
+      "shoes",
+      2,
+      3
+    ],
+    [
+      "books",
+      4,
+      0
+    ],
+    [
+      "camera",
+      4,
+      3
+    ]
+  ],
+  "irregularHoleChecks": 16,
+  "legacyFirstLevelSave": true
+}

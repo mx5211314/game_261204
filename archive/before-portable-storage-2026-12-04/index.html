@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>方案审核 · 快递游戏</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="审核导航">
+    <a class="brand" href="管理后台.html">项目审核台<span>快递游戏 · 两关体验</span></a>
+    <p class="nav-label">方案与验收</p>
+    <nav id="proposalNav" aria-label="提案列表"></nav>
+    <div class="sidebar-footer"><span id="approvedCount">3 / 3 项方向通过</span><p>首关已通过，第二关待体验。</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>我的提案<span class="separator">/</span>你的决定</span><button type="button" class="text-button" id="exportReview">导出审核记录</button></header>
+    <main>
+      <div class="page-heading"><div><h1>方案审核</h1><p>这里放我的想法、画面和交付计划，由你逐项通过或退回。</p></div><span class="project-state" id="projectState">首关已通过 · 第二关待体验</span></div>
+      <div class="correction-note">2026-12-04：已读取你的发布意见，个人认证后置；先完善游戏、准备适配和材料。首关通过，第二关七件版待体验。<a href="#release">查看答复与最新顺序</a></div>
+      <div class="build-entry"><div><strong>第二单 · 周末大打包</strong><span>七件物品 · 相机、书与L形积木 · 直接拿取拼满一箱。</span></div><a class="button primary" href="game.html?level=2">打开第二关试玩</a><a class="text-button" href="game.html?level=1">重玩第一关</a><a class="text-button" href="#secondplay">查看第二关验收项</a></div>
+      <div class="review-layout">
+        <article class="proposal" aria-labelledby="proposalTitle">
+          <div class="proposal-heading"><div><div class="proposal-meta" id="proposalMeta"></div><h2 id="proposalTitle"></h2></div><span class="state" id="proposalState"></span></div>
+          <div id="proposalContent"></div>
+        </article>
+        <aside class="decision-column">
+          <section class="decision-panel" aria-labelledby="decisionTitle">
+            <div class="decision-heading"><h2 id="decisionTitle">你的审核</h2><span id="decisionVersion"></span></div>
+            <div id="decisionSummary" class="decision-summary" hidden></div>
+            <div id="reviewForm">
+              <fieldset id="criteria"><legend>本项需要确认</legend><div id="criteriaList"></div></fieldset>
+              <label for="feedback" class="field-label">修改意见<span>退回时必填</span></label>
+              <textarea id="feedback" rows="5" placeholder="直接写不满意的地方，或你希望怎么改。"></textarea>
+              <button type="button" class="text-button save-note" id="saveNote">保存意见草稿</button>
+              <p class="form-error" id="reviewError" role="alert" hidden></p>
+              <div class="decision-actions"><button type="button" class="button" id="returnProposal">退回修改</button><button type="button" class="button primary" id="approveProposal">通过本项</button></div>
+            </div>
+            <div id="decidedActions" hidden><button type="button" class="button" id="reopenProposal">重新审核本项</button></div>
+            <p class="local-note" id="storageNote">决定保存在当前浏览器，不会自动发到对话。请导出记录或把意见发给我。</p>
+          </section>
+          <section class="gate-panel"><h3>下一步</h3><p id="nextGate"></p><div class="gate-steps" id="gateSteps"></div></section>
+        </aside>
+      </div>
+      <section class="history-section" aria-labelledby="historyTitle"><div class="section-heading"><h2 id="historyTitle">审核记录</h2><span>仅记录实际操作</span></div><div id="historyList"></div></section>
+      <footer class="page-footer">旧材料：<a href="archive/old-rules-game.html">已退回的旧规则草稿</a><span>当前试玩请用上方第一关、第二关入口。</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用 JavaScript 查看提案和保存审核意见。</noscript>
+</body>
+</html>

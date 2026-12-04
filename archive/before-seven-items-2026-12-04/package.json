@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "name": "just-one-more-parcel",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/pile3d.js --bundle --minify --format=iife --target=es2020 --outfile=vendor/pile3d.bundle.js",
+    "check": "node --check game.js && node --check admin.js && node validate-first-level.cjs && node validate-second-level.cjs"
+  }
+}

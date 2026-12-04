@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-04",
+  "feature": "第二关七件物品、L形拼合与托盘直接操作",
+  "checks": [
+    "旧第二关记录不误通过新版；七件模型均可直接轻触选中，只显示剩余数量，无物品标签按钮",
+    "原生触摸拖入、取消、重叠回弹、剩余计数、取出与撤销，以及两关切换续玩正确",
+    "L形积木按三格实体判定；相机能补进缺口且可直接拿出，旋转后的轮廓同步",
+    "七件物品全程托盘直接触摸拖入，八步填满二十格、封箱、刷新结果与重玩",
+    "七种尺寸：正方格、按钮至少44px、无横向溢出，七件物品开局均有直接拾取位置",
+    "第二关专属提示和模型键盘操作保留，五列边界与撤销正确",
+    "七件物品连续晃动无越界、丢失或数值异常，静止后停止运算",
+    "第一单四步通关后接新第二单，新增三件模型且两关通关记录独立",
+    "本地HTML可打开七件关卡，3D不可用时七件平面兼容资源可直接操作"
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "scrollWidth": 320,
+      "grid": [
+        220,
+        176
+      ],
+      "squareCells": true,
+      "unit": 44,
+      "controlsBottom": 661.1875,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        284,
+        174
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "scrollWidth": 360,
+      "grid": [
+        220,
+        176
+      ],
+      "squareCells": true,
+      "unit": 44,
+      "controlsBottom": 677.1875,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        324,
+        188
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "scrollWidth": 360,
+      "grid": [
+        254,
+        203
+      ],
+      "squareCells": true,
+      "unit": 50.8,
+      "controlsBottom": 706.5,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        324,
+        188
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "grid": [
+        276,
+        221
+      ],
+      "squareCells": true,
+      "unit": 55.2,
+      "controlsBottom": 804,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        342,
+        198
+      ]
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "scrollWidth": 430,
+      "grid": [
+        344,
+        275
+      ],
+      "squareCells": true,
+      "unit": 68.8,
+      "controlsBottom": 882,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        382,
+        222
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "scrollWidth": 1440,
+      "grid": [
+        344,
+        275
+      ],
+      "squareCells": true,
+      "unit": 68.8,
+      "controlsBottom": 910,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        382,
+        222
+      ]
+    },
+    {
+      "viewport": [
+        800,
+        500
+      ],
+      "scrollWidth": 800,
+      "grid": [
+        220,
+        176
+      ],
+      "squareCells": true,
+      "unit": 44,
+      "controlsBottom": 828,
+      "noChips": true,
+      "buttons44": true,
+      "tray": [
+        382,
+        222
+      ]
+    }
+  ],
+  "exposed": [
+    "cake",
+    "gift",
+    "shoes",
+    "umbrella",
+    "books",
+    "camera",
+    "blocks"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "physicalDeviceAcceptance": false,
+  "passed": true
+}

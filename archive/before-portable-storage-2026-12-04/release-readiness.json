@@ -1,0 +1,142 @@
+{
+  "checkedOn": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "version": "0.3.0",
+  "stage": "browser-prototype-release-preparation",
+  "playableLevels": 2,
+  "secondLevelUserAcceptance": "pending",
+  "thirdLevel": "not-implemented",
+  "staticRuntimeFiles": [
+    {
+      "file": "game.html",
+      "bytes": 7405
+    },
+    {
+      "file": "game.js",
+      "bytes": 37551
+    },
+    {
+      "file": "game.css",
+      "bytes": 25213
+    },
+    {
+      "file": "puzzle-rules.js",
+      "bytes": 8173
+    },
+    {
+      "file": "tray-layout.js",
+      "bytes": 3533
+    },
+    {
+      "file": "vendor/pile3d.bundle.js",
+      "bytes": 599668
+    },
+    {
+      "file": "vendor/THREE-LICENSE.txt",
+      "bytes": 1081
+    },
+    {
+      "file": "vendor/CANNON-ES-LICENSE.txt",
+      "bytes": 1125
+    },
+    {
+      "file": "assets/blocks.svg",
+      "bytes": 511
+    },
+    {
+      "file": "assets/books.svg",
+      "bytes": 518
+    },
+    {
+      "file": "assets/cake.svg",
+      "bytes": 2021
+    },
+    {
+      "file": "assets/camera.svg",
+      "bytes": 755
+    },
+    {
+      "file": "assets/gift.svg",
+      "bytes": 1550
+    },
+    {
+      "file": "assets/parcel-mark.svg",
+      "bytes": 244
+    },
+    {
+      "file": "assets/shoes.svg",
+      "bytes": 1047
+    },
+    {
+      "file": "assets/umbrella.svg",
+      "bytes": 1312
+    }
+  ],
+  "staticRuntimeBytes": 691707,
+  "platformProjects": [],
+  "firstPlatform": null,
+  "recommendedFirstPlatform": "douyin",
+  "developerSubject": "individual",
+  "subjectConfirmedOn": "2026-12-04",
+  "subjectConfirmation": "用户确认：纯个人，有微信和抖音号",
+  "existingSocialAccounts": {
+    "wechat": true,
+    "douyin": true
+  },
+  "developerAccountStatus": "not-verified",
+  "developerAuthenticationSchedule": "deferred-until-account-dependent-integration",
+  "localDevelopmentBlockedByAccount": false,
+  "releaseRouteReview": {
+    "version": "V1",
+    "status": "approved-with-feedback",
+    "observedOn": "2026-12-04",
+    "displayedDecisionTime": "12/04 15:43",
+    "source": "实际读取审核台已通过记录及附加意见",
+    "feedback": "那啥我现在登陆不上抖音个人开发平台 这步能不能往后稍稍\n还是说必须有这步？  因为我开着代理 所以进不去",
+    "response": "可以后置认证，先完善游戏、准备适配代码及材料；依赖真实账号的联调、提审与广告开通时再核实身份和权限"
+  },
+  "platformAccountVerified": false,
+  "douyinPersonalAdSettlementDocumented": true,
+  "accountAdEligibilityVerified": false,
+  "physicalDeviceAcceptance": false,
+  "platformSubmission": false,
+  "publicRelease": false,
+  "adsIntegrated": false,
+  "newCashSpendingThisTurnCny": 0,
+  "zeroCostPublicReleaseVerified": false,
+  "existingBrowserResults": [
+    {
+      "file": "bounded-tray-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": null
+    },
+    {
+      "file": "orders-browser-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": false
+    },
+    {
+      "file": "physics3d-validation-results.json",
+      "passed": true,
+      "physicalDeviceAcceptance": false
+    }
+  ],
+  "pending": [
+    "第二关V2用户验收",
+    "准备不依赖账号的规则、渲染与平台适配代码及材料草稿",
+    "小范围观察试玩",
+    "后续进入账号联调前核对开放平台个人主体认证",
+    "核实个人账号发布、广告条件、资质及费用后确定首发平台",
+    "目标平台首关联调与真实手机测试",
+    "按目标平台准备资质、备案与提审材料"
+  ],
+  "notes": [
+    "个人主体和普通微信、抖音账号由用户确认；未核实开发者认证状态",
+    "按已读取的审核意见后置个人认证，不阻塞本地制作；用户反馈代理开启时无法登录，未诊断具体网络原因",
+    "抖音为建议优先核对的平台，尚未记为用户已选择首发",
+    "个人广告结算流程存在不代表本账号已经取得广告或发布权限",
+    "不将浏览器回归通过记为真机验收或平台过审",
+    "未收集、存储或提交证件及账号资料",
+    "运行资源体积不是平台发布包大小"
+  ]
+}

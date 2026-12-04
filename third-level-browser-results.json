@@ -1,0 +1,67 @@
+{
+  "checkedOn": "2026-12-04",
+  "passed": true,
+  "method": "isolated local browser UI interactions",
+  "isolatedTestOrigin": "http://127.0.0.1:60256",
+  "checks": [
+    "3D play: icepack fixed feedback; blocked drop rebounds without move or remaining count changes",
+    "3D play: T-shaped camping lamp loaded, T outline retained, camera fits its actual vacant cell and can be clicked, removed and undone",
+    "3D play: undo history, placed items and rotation resume after refresh",
+    "3D play: seven pieces packed, one thermos rotation, 8 total moves, successful carton close, result survives refresh, replay resets level",
+    "3D play: all three orders switch independently; fixed icepack exists only in order 3; prior orders and their progress remain available",
+    "3D play: keyboard Enter placement preview, R rotation, arrow key movement, Escape cancellation, undo and invalid fixed-cell prevention",
+    "3D and compatibility: seven viewports 320x568, 360x640, 360x740, 390x844, 430x932, 800x500 and 1440x1000; no horizontal overflow and all piece images load",
+    "2D compatibility mode: all local fallback images load, fixed icepack displayed, T-shaped vacancy placement, selection, take-out, undo and refresh recovery work",
+    "Mobile control targets remain at least 44px high; short viewports preserve vertical scrolling",
+    "Original V1 design decision remains single-entry at 2026-12-04 18:10 Asia/Shanghai; the separate acceptance review remains unchecked"
+  ],
+  "viewportRuns": [
+    {
+      "width": 320,
+      "height": 568,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 800,
+      "height": 500,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "horizontalOverflow": false,
+      "allImagesLoaded": true
+    }
+  ],
+  "pageErrorLogs": [],
+  "realMobileAcceptance": false,
+  "targetPlatformTested": false,
+  "fullLegacyBrowserSuitesRerun": false,
+  "cashSpentCny": 0
+}

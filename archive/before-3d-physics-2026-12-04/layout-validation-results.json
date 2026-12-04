@@ -1,0 +1,1242 @@
+{
+  "date": "2026-12-04",
+  "feature": "浅盘物品堆、拿起反馈与翻动",
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              671
+            ],
+            "trayHeight": 154,
+            "cartonSize": 210,
+            "controlsBottom": 659.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              705
+            ],
+            "trayHeight": 188,
+            "cartonSize": 210,
+            "controlsBottom": 693.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              671
+            ],
+            "trayHeight": 154,
+            "cartonSize": 210,
+            "controlsBottom": 659.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              705
+            ],
+            "trayHeight": 188,
+            "cartonSize": 210,
+            "controlsBottom": 693.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              671
+            ],
+            "trayHeight": 154,
+            "cartonSize": 210,
+            "controlsBottom": 659.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              320,
+              568
+            ],
+            "content": [
+              320,
+              705
+            ],
+            "trayHeight": 188,
+            "cartonSize": 210,
+            "controlsBottom": 693.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              709
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 682.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              748
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 721.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              709
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 682.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              748
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 721.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              709
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 682.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              640
+            ],
+            "content": [
+              360,
+              748
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 721.1875,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              740
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 693.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              760
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 732.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              740
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 693.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              760
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 732.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              740
+            ],
+            "trayHeight": 175,
+            "cartonSize": 210,
+            "controlsBottom": 693.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              360,
+              740
+            ],
+            "content": [
+              360,
+              760
+            ],
+            "trayHeight": 214,
+            "cartonSize": 210,
+            "controlsBottom": 732.5,
+            "controlsRequireScroll": false,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 224,
+            "controlsBottom": 764,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 222,
+            "cartonSize": 224,
+            "controlsBottom": 804,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 224,
+            "controlsBottom": 764,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 222,
+            "cartonSize": 224,
+            "controlsBottom": 804,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 224,
+            "controlsBottom": 764,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              390,
+              844
+            ],
+            "content": [
+              390,
+              844
+            ],
+            "trayHeight": 222,
+            "cartonSize": 224,
+            "controlsBottom": 804,
+            "controlsRequireScroll": false,
+            "cellSize": 46.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 182,
+            "cartonSize": 312,
+            "controlsBottom": 852,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 222,
+            "cartonSize": 312,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 182,
+            "cartonSize": 312,
+            "controlsBottom": 852,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 222,
+            "cartonSize": 312,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 182,
+            "cartonSize": 312,
+            "controlsBottom": 852,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              430,
+              932
+            ],
+            "content": [
+              430,
+              932
+            ],
+            "trayHeight": 222,
+            "cartonSize": 312,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 68.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 182,
+            "cartonSize": 324,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 222,
+            "cartonSize": 324,
+            "controlsBottom": 932,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 182,
+            "cartonSize": 324,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 222,
+            "cartonSize": 324,
+            "controlsBottom": 932,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 182,
+            "cartonSize": 324,
+            "controlsBottom": 892,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              1440,
+              1000
+            ],
+            "content": [
+              1440,
+              1000
+            ],
+            "trayHeight": 222,
+            "cartonSize": 324,
+            "controlsBottom": 932,
+            "controlsRequireScroll": false,
+            "cellSize": 71.5,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        800,
+        500
+      ],
+      "poses": [
+        {
+          "initial": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 214,
+            "controlsBottom": 776,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              884
+            ],
+            "trayHeight": 222,
+            "cartonSize": 214,
+            "controlsBottom": 816,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 214,
+            "controlsBottom": 776,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              884
+            ],
+            "trayHeight": 222,
+            "cartonSize": 214,
+            "controlsBottom": 816,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "initial": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              844
+            ],
+            "trayHeight": 182,
+            "cartonSize": 214,
+            "controlsBottom": 776,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          },
+          "vertical": {
+            "viewport": [
+              800,
+              500
+            ],
+            "content": [
+              800,
+              884
+            ],
+            "trayHeight": 222,
+            "cartonSize": 214,
+            "controlsBottom": 816,
+            "controlsRequireScroll": true,
+            "cellSize": 44,
+            "squareCells": true,
+            "targetsAtLeast44": true,
+            "contained": true,
+            "targetsOverlap": true,
+            "artworkScattered": true,
+            "imagesLoaded": true,
+            "reachable": [
+              "cake",
+              "gift",
+              "shoes",
+              "umbrella"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "physicalDeviceAcceptance": false,
+  "allOrientationsReachable": true,
+  "passed": true
+}

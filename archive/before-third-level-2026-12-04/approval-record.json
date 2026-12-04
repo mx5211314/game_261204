@@ -1,0 +1,68 @@
+{
+  "id": "history-summary-direction-v3-v2-v2",
+  "recordedOn": "2026-12-03",
+  "approvalDate": null,
+  "source": "用户提供的历史要点",
+  "summary": "三项提案已通过，已同意制作第一关完整试玩；原批准时间与逐字原话未提供。",
+  "approved": [
+    {
+      "id": "gameplay",
+      "version": "V3"
+    },
+    {
+      "id": "visual",
+      "version": "V2"
+    },
+    {
+      "id": "delivery",
+      "version": "V2"
+    }
+  ],
+  "scope": "首关V3已在对话中通过，原第二关V1已被退回并重做为V2七件版，等待体验；第三关《出门露营》V1设计与平面预览已交付待审，可玩关卡未制作；发布路线V1在审核台通过并附认证后置意见，已回应；广告和平台发布尚未开始。",
+  "reviewConsoleDecisions": [
+    {
+      "id": "review-console-2026-12-04-release-v1",
+      "observedOn": "2026-12-04",
+      "source": "实际读取审核台已通过状态、决定摘要及历史条目",
+      "displayedDecisionTime": "12/04 15:43",
+      "accepted": { "id": "release", "version": "V1" },
+      "feedback": "那啥我现在登陆不上抖音个人开发平台 这步能不能往后稍稍\n还是说必须有这步？  因为我开着代理 所以进不去",
+      "response": "同意后置个人认证，先推进本地游戏、适配代码与材料准备，进入账号相关联调和正式发布前再处理认证",
+      "doesNotApprove": ["个人认证已通过", "第二关成品验收", "平台发布", "付费"]
+    }
+  ],
+  "conversationDecisions": [
+    {
+      "id": "conversation-2026-12-04-firstplay-v3",
+      "recordedOn": "2026-12-04",
+      "source": "当前用户对话原文",
+      "quote": "可以的 可以继续下一关的设计了 或者说你觉得还有没有更好的优化？",
+      "accepted": {
+        "id": "firstplay",
+        "version": "V3"
+      },
+      "authorized": "继续第二关设计制作，并改善操作体验",
+      "doesNotApprove": [
+        "第二关成品验收",
+        "广告接入",
+        "平台发布"
+      ]
+    },
+    {
+      "id": "conversation-2026-12-04-secondplay-v1-returned",
+      "recordedOn": "2026-12-04",
+      "source": "用户提供的历史要点第8项",
+      "returned": {
+        "id": "secondplay",
+        "version": "V1"
+      },
+      "authorized": "移除名称标签，仅显示数量；重做第二关增加物品和形状变化，制定后续关卡递进",
+      "current": {
+        "id": "secondplay",
+        "version": "V2",
+        "status": "pending"
+      },
+      "summary": "移除物品名称标签，只显示剩余数量，直接从托盘操作；重做第二关增加物品与装箱组合，并提前规划后续关卡扩展。历史要点未提供用户逐字原话。"
+    }
+  ]
+}

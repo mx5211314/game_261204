@@ -1,0 +1,171 @@
+{
+  "checkedOn": "2026-12-04",
+  "status": "proposal-pending-user-review",
+  "passed": true,
+  "formalPlayableLevels": 2,
+  "candidate": {
+    "id": 3,
+    "title": "出门露营",
+    "board": [
+      5,
+      4
+    ],
+    "movable": 7,
+    "movableCells": 19,
+    "fixedCells": 1,
+    "newItems": [
+      "thermos",
+      "lamp"
+    ]
+  },
+  "verifiedPackingOrders": 5040,
+  "unrotatedStates": 84,
+  "unrotatedSolvable": false,
+  "minimumMoves": 8,
+  "solution": [
+    {
+      "id": "cake",
+      "x": 2,
+      "y": 0,
+      "rot": 0
+    },
+    {
+      "id": "shoes",
+      "x": 0,
+      "y": 0,
+      "rot": 0
+    },
+    {
+      "id": "books",
+      "x": 3,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "id": "camera",
+      "x": 0,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "id": "blocks",
+      "x": 0,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "id": "thermos",
+      "x": 4,
+      "y": 0,
+      "rot": 1
+    },
+    {
+      "id": "lamp",
+      "x": 1,
+      "y": 2,
+      "rot": 0
+    }
+  ],
+  "fixedObstructionChecks": true,
+  "tShapeHoleChecks": true,
+  "trayLayoutChecks": [
+    {
+      "width": 284,
+      "height": 174,
+      "rot": 0,
+      "layers": 2
+    },
+    {
+      "width": 284,
+      "height": 174,
+      "rot": 1,
+      "layers": 2
+    },
+    {
+      "width": 284,
+      "height": 174,
+      "rot": 2,
+      "layers": 2
+    },
+    {
+      "width": 284,
+      "height": 174,
+      "rot": 3,
+      "layers": 2
+    },
+    {
+      "width": 324,
+      "height": 188,
+      "rot": 0,
+      "layers": 2
+    },
+    {
+      "width": 324,
+      "height": 188,
+      "rot": 1,
+      "layers": 2
+    },
+    {
+      "width": 324,
+      "height": 188,
+      "rot": 2,
+      "layers": 2
+    },
+    {
+      "width": 324,
+      "height": 188,
+      "rot": 3,
+      "layers": 2
+    },
+    {
+      "width": 342,
+      "height": 198,
+      "rot": 0,
+      "layers": 2
+    },
+    {
+      "width": 342,
+      "height": 198,
+      "rot": 1,
+      "layers": 2
+    },
+    {
+      "width": 342,
+      "height": 198,
+      "rot": 2,
+      "layers": 2
+    },
+    {
+      "width": 342,
+      "height": 198,
+      "rot": 3,
+      "layers": 2
+    },
+    {
+      "width": 382,
+      "height": 222,
+      "rot": 0,
+      "layers": 1
+    },
+    {
+      "width": 382,
+      "height": 222,
+      "rot": 1,
+      "layers": 1
+    },
+    {
+      "width": 382,
+      "height": 222,
+      "rot": 2,
+      "layers": 1
+    },
+    {
+      "width": 382,
+      "height": 222,
+      "rot": 3,
+      "layers": 1
+    }
+  ],
+  "threeDimensionalModelsBuilt": false,
+  "physicalDeviceAcceptance": false
+}

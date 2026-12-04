@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="800" viewBox="0 0 390 800" role="img" aria-labelledby="title desc">
+<title id="title">就差这一件：纸箱收纳游戏静态视觉提案</title><desc id="desc">纸箱中有蛋糕、礼盒和鞋盒，雨伞从开局可见。把右侧礼盒往上移动，就能给雨伞留出一整排。这是静态美术方向稿，不能操作。</desc>
+<defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f9f5ed"/><stop offset="1" stop-color="#eee5d6"/></linearGradient>
+  <linearGradient id="inside" x2="1" y2="1"><stop stop-color="#d4ae7d"/><stop offset="1" stop-color="#e1c398"/></linearGradient>
+  <linearGradient id="cake" x2="0" y2="1"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#eedac1"/></linearGradient>
+  <linearGradient id="gift" x2="1" y2="1"><stop stop-color="#91a99b"/><stop offset="1" stop-color="#6e8e7c"/></linearGradient>
+  <linearGradient id="umbrella" x2="0" y2="1"><stop stop-color="#728b9a"/><stop offset=".48" stop-color="#466677"/><stop offset="1" stop-color="#294757"/></linearGradient>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#83654a" opacity=".12"/><circle cx="7" cy="7" r=".35" fill="#fff" opacity=".32"/></pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#60452a" flood-opacity=".16"/></filter>
+  <style>text{font-family:'Microsoft YaHei','PingFang SC',sans-serif}.small{font-size:10px;fill:#9d8c77}</style>
+</defs>
+<rect width="390" height="800" rx="0" fill="url(#paper)"/>
+<rect width="390" height="800" fill="url(#grain)" opacity=".5"/>
+<path d="M26 36l-7 7 7 7" fill="none" stroke="#6c695d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="48" fill="#6b6c5a" font-size="12" text-anchor="middle" letter-spacing="2">就差这一件</text>
+<circle cx="360" cy="43" r="13" fill="none" stroke="#c8c1b3"/><text x="360" y="47" font-size="12" fill="#8c8879" text-anchor="middle">Ⅱ</text>
+<text x="25" y="102" font-size="10" fill="#918977" letter-spacing="2">第 03 单</text>
+<text x="25" y="136" font-size="27" fill="#343f35" font-weight="600">留出最后一排</text>
+<text x="25" y="165" font-size="12" fill="#898574">把礼盒往上挪，给长柄伞腾个位置。</text>
+<g transform="translate(23 191)">
+  <path d="M0 3L25 0H320L344 4V37L320 43H22L0 37Z" fill="#fffdf7" stroke="#dcd3c1"/>
+  <path d="M13 13h3m-3 4h7m-7 4h5" stroke="#9b8a70" stroke-width="1.2"/>
+  <text x="28" y="25" fill="#7c725e" font-size="11">客户备注</text><text x="102" y="25" fill="#4d5848" font-size="11">蛋糕别压，雨伞也要一起装。</text>
+</g>
+<g filter="url(#shadow)">
+  <path d="M18 263L36 246H355L373 263V577L354 596H36L18 577Z" fill="#bd8a52"/>
+  <path d="M20 265L37 250H352L370 265H20Z" fill="#e1be8f"/>
+  <path d="M20 265H370V576L352 593H37L20 576Z" fill="#c89961"/>
+  <rect x="34" y="274" width="322" height="301" rx="3" fill="url(#inside)"/>
+  <path d="M34 274H356V281H42V575H34Z" fill="#87603d" opacity=".23"/>
+  <path d="M35 574H355" stroke="#f5d6aa" stroke-width="3"/>
+  <path d="M48 255H341" stroke="#efd3ac" stroke-width="1"/>
+  <path d="M113 282V565M193 282V565M273 282V565M42 349H348M42 424H348M42 499H348" stroke="#9d784a" stroke-width=".8" stroke-dasharray="2 6" opacity=".3"/>
+  <rect x="34" y="274" width="322" height="301" fill="url(#grain)" opacity=".7"/>
+</g>
+<!-- 蛋糕纸托；造型直接表达易碎物品。 -->
+<g filter="url(#shadow)">
+  <rect x="42" y="282" width="146" height="138" rx="10" fill="#e8ccb0" stroke="#be9473"/>
+  <path d="M48 297L61 286H169L182 297V405L171 415H60L48 404Z" fill="#f7e6d1" stroke="#e0b99c"/>
+  <ellipse cx="115" cy="352" rx="58" ry="52" fill="#bb835b" opacity=".18"/>
+  <ellipse cx="115" cy="350" rx="53" ry="49" fill="#b77458"/>
+  <ellipse cx="115" cy="343" rx="54" ry="48" fill="url(#cake)" stroke="#e1cbb3"/>
+  <path d="M64 345c4 14 9 4 14 14s11 11 15 2 9-5 14 4 12 7 16-2 10-9 14-3 12 4 15-6 9-3 13-12" fill="none" stroke="#fffdf4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M89 313c-9-8-17 3-13 13s14 18 17 13 13-26-4-26" fill="#be6555"/>
+  <path d="M84 313l4-7 4 7 5-3-3 8" fill="#6f8b59"/>
+  <path d="M137 328c-8-9-17 2-14 11s14 20 18 15 14-24-4-26" fill="#c7735e"/>
+  <path d="M131 328l6-8 3 8 6-2-4 7" fill="#758a59"/>
+  <circle cx="114" cy="309" r="5" fill="#8d6874"/><circle cx="107" cy="318" r="5" fill="#85718a"/>
+  <path d="M52 288h20M51 290v15M179 288h-15M179 290v15M52 410h17M52 409v-14M179 410h-17M179 409v-14" stroke="#bf9474" stroke-width="1" opacity=".6"/>
+</g>
+<!-- 礼盒错开一行；上移之后为长柄伞留出整排。 -->
+<g transform="translate(0 75)" filter="url(#shadow)">
+  <path d="M200 357H343V490H200Z" fill="#6c8875" stroke="#536f5c"/>
+  <path d="M200 357H343V372H200Z" fill="#a0b4a3"/>
+  <rect x="197" y="353" width="149" height="29" rx="5" fill="url(#gift)" stroke="#63836e"/>
+  <rect x="259" y="354" width="22" height="136" fill="#d9c499"/>
+  <path d="M200 409H343V428H200Z" fill="#dfcaa3"/>
+  <path d="M268 357c-32-27-42-3-26 6 11 6 25-2 26-6ZM272 357c30-26 45-3 28 5-13 6-26-1-28-5Z" fill="#e5d1ac" stroke="#c0aa81" stroke-width="1.3"/>
+  <circle cx="270" cy="358" r="8" fill="#c7af82"/>
+  <path d="M283 377l32 4-3 24-31-4Z" fill="#f3ead5" stroke="#d0c0a1"/>
+  <path d="M290 389l11 2m-11 3 14 2" stroke="#b9a887" stroke-width="1"/>
+  <path d="M206 481h44" stroke="#a5b99f" opacity=".4"/>
+</g>
+<g fill="none" stroke="#5f775a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M273 410V372m-7 8 7-8 7 8"/></g>
+<text x="291" y="389" class="small">上移</text>
+<!-- 鞋盒。 -->
+<g transform="translate(0 -75)" filter="url(#shadow)"><rect x="42" y="506" width="146" height="61" rx="4" fill="#bf8265" stroke="#a87057"/><path d="M42 520H188V559H42Z" fill="#bc8060"/><rect x="40" y="505" width="150" height="16" rx="3" fill="#d29c7c" stroke="#b88365"/><rect x="57" y="535" width="43" height="20" rx="2" fill="#f4e5cc"/><path d="M63 549v-10m3 10v-10m3 10v-10m4 10v-10m3 10v-10m4 10v-10m3 10v-10m4 10v-10m3 10v-10" stroke="#b49c7d" stroke-width="1"/><text x="135" y="548" fill="#f3d8ba" font-size="9" text-anchor="middle" letter-spacing="2">SHOES</text></g>
+<g><rect x="305" y="576" width="41" height="10" rx="1" fill="#edd6b0" transform="rotate(-3 305 576)"/><path d="M310 579h27m-27 3h21" stroke="#c3ab84" stroke-width=".7"/></g>
+<text x="25" y="626" fill="#716e5b" font-size="11">最后一件</text><text x="365" y="626" fill="#a19580" font-size="10" text-anchor="end">从开局就能看见</text>
+<rect x="24" y="642" width="342" height="75" rx="9" fill="#fffdf6" stroke="#dfd6c5"/>
+<ellipse cx="186" cy="691" rx="140" ry="5" fill="#968068" opacity=".1"/>
+<g transform="translate(40 654)">
+  <path d="M21 19H245C251 19 257 25 264 28 257 31 251 37 245 37H21Z" fill="url(#umbrella)" stroke="#375160"/>
+  <path d="M26 20C107 24 178 23 243 21M25 36C118 31 184 34 243 36" fill="none" stroke="#9fb3be" stroke-width="1" opacity=".5"/>
+  <path d="M252 28H271" stroke="#b1a58e" stroke-width="4" stroke-linecap="round"/><path d="M15 28H4C-3 28-3 43 5 43H16" fill="none" stroke="#8d7155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M117 20V36" stroke="#b2b7a6" stroke-width="8"/>
+  <path d="M117 24V33" stroke="#ded6c0" stroke-width="5"/>
+</g>
+<text x="195" y="738" text-anchor="middle" fill="#8e8d79" font-size="10">拖动包裹调整位置 · 无倒计时</text>
+<path d="M86 765h24m-19-5-5 5 5 5" fill="none" stroke="#7e836e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121" y="769" fill="#7b816b" font-size="11">撤销</text><path d="M240 765a7 7 0 1 1 2 5m-2-11v6h6" fill="none" stroke="#7e836e" stroke-width="1.3"/><text x="258" y="769" fill="#7b816b" font-size="11">重来</text>
+</svg>
