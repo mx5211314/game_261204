@@ -31,7 +31,7 @@
   let paused = false;
   let timers = [];
   let lastDialogFocus = null;
-  let hintIndex = 0;
+  let assist = null;
   let winToken = 0;
   let storageUnavailable = initialStorageError;
   const TRAY_POSE_COUNT = 3;
@@ -43,6 +43,12 @@
   let pile3d = null;
   let current3dLayouts = [];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SETTINGS_KEY = 'just-one-more-settings-v1';
+  let settings = { muted: false, quality: 'standard' };
+  try { const saved = store.readJson(SETTINGS_KEY); if (saved) settings = { muted: saved.muted === true, quality: ['standard', 'smooth', 'flat'].includes(saved.quality) ? saved.quality : 'standard' }; } catch (error) { /* 设置损坏时使用默认值。 */ }
+  const audio = window.ParcelAudio.create({ muted: settings.muted });
+  const records = window.ParcelRecords.create({ store });
+  let completion = null;
   function restore() {
     state = Rules.createState(level.id); history = []; trayPose = 0; phase = 'playing';
     try {
@@ -52,6 +58,7 @@
     } catch (error) { storageUnavailable = true; }
   }
   restore();
+  records.begin(state);
   function saveProgress() {
     progress = store.saveProgress(progress, level.id, state);
   }
@@ -88,7 +95,7 @@
       const { w, h } = Rules.size(piece);
       return { id: piece.id, w: Math.max(44, w * trayUnit), h: Math.max(44, h * trayUnit) };
     });
-    const slots = TrayLayout.arrange(shapes, traySize.width, traySize.height, { reverse: trayPose % 2 === 1 });
+    const slots = TrayLayout.arrange(shapes, traySize.width, traySize.height, { padding: 10, gap: 4, reverse: trayPose % 2 === 1 });
     traySlots = new Map(slots.map(slot => {
       const [w, h] = Rules.SHAPES[Rules.type(pieceById(slot.id))];
       return [slot.id, { ...slot, gripW: Math.max(44, w * trayUnit), gripH: Math.max(44, h * trayUnit), angle: 0, z: 3 + slot.layer }];
@@ -148,7 +155,8 @@
     return result;
   }
   function blockedMessage(result, otherwise) {
-    return result?.conflicts?.some(id => id.startsWith('fixed:')) ? '冰袋已经固定，这一格不能放物品。试试绕开它。' : otherwise;
+    const fixed = (level.fixed || []).find(item => result?.conflicts?.includes('fixed:' + item.id));
+    return fixed ? fixed.name + '已经固定，这一格不能放物品。试试绕开它。' : otherwise;
   }
   function renderFixed() {
     const active = new Set((level.fixed || []).map(item => item.id));
@@ -162,7 +170,7 @@
         const explain = () => {
           if (paused || phase !== 'playing' || dragging) return;
           selectedId = null; keyboardPlacement = null; clearPreview(); updateControls();
-          say('冰袋已经用封条固定，不能拿出或旋转；围着它装其余七件就好。');
+          say(item.name + '已经固定，不能拿出或旋转；围着它装其余' + state.pieces.length + '件就好。');
         };
         button.addEventListener('click', explain); button.addEventListener('focus', explain);
         button.addEventListener('pointerdown', event => event.stopPropagation());
@@ -193,10 +201,13 @@
       button.disabled = phase !== 'playing';
     }
     pile3d?.select(selectedId);
+    assist?.update();
   }
   function render() {
     // 重玩和通关后撤销时，先恢复待装区的布局再测量，避免隐藏区宽度为零导致排布无法结束。
     shell.classList.remove('finished');
+    // 导航或窗口切换期间可能收到宽度为零的resize；等可见尺寸恢复再排布。
+    if (waiting.getBoundingClientRect().width <= 24) { shell.classList.toggle('finished', phase === 'finished'); return; }
     shell.dataset.level = level.id;
     grid.style.setProperty('--grid-columns', level.cols);
     grid.style.setProperty('--grid-rows', level.rows);
@@ -208,8 +219,8 @@
     $('orderSubtitle').textContent = level.subtitle;
     $('customerNote').textContent = level.note;
     document.querySelector('.shipping-route').textContent = 'NO. ' + String(level.id).padStart(3, '0') + ' / 已封箱';
-    const reviewHash = level.id === 1 ? 'firstplay' : level.id === 2 ? 'secondplay' : 'thirdplay';
-    document.querySelectorAll('a[href*="#firstplay"],a[href*="#secondplay"],a[href*="#thirdplay"]').forEach(link => { link.href = '管理后台.html#' + reviewHash; });
+    const reviewHash = level.id === 1 ? 'firstplay' : level.id === 2 ? 'secondplay' : level.id === 3 ? 'thirdplay' : 'gameplay';
+    document.querySelectorAll('a[href^="管理后台.html#"]').forEach(link => { link.href = '管理后台.html#' + reviewHash; });
     $('pauseInstructions').textContent = '直接拖起托盘里的物品，全部装好就封箱。每件都可旋转，也能拿出来重新摆。';
     $('pauseDetail').textContent = '本单共 ' + state.pieces.length + ' 件物品。没有倒计时，也没有广告。';
     const activeIds = new Set(state.pieces.map(piece => piece.id));
@@ -277,11 +288,15 @@
     $('result').hidden = phase !== 'finished';
     $('nextBtn').hidden = !Rules.getLevel(level.id + 1);
     $('nextBtn').textContent = '接第' + ({ 1: '二', 2: '三' }[level.id] || level.id + 1) + '单';
-    $('replayBtn').textContent = level.id === 1 ? '再装一次' : '再试一种摆法';
-    $('resultFootnote').textContent = level.id === 1 ? '下一单：相机、书和积木也要装进来。' : level.id === 2 ? '下一单去露营，记得给固定冰袋留好位置。' : '灯、水壶和冰袋都带好了，出门去走走。';
+    $('replayBtn').textContent = '再试一种摆法';
+    const nextOrder = Rules.getLevel(level.id + 1);
+    $('resultFootnote').textContent = nextOrder ? '下一单 · ' + nextOrder.title + '。' : '十箱都认识了，也可以回去试试更少步数的摆法。';
     if (phase === 'finished') {
       carton.classList.add('closing', 'taping', 'labeling');
       $('resultText').textContent = state.moves + ' 步，' + state.pieces.length + ' 件物品都装好了。';
+      const best = records.best(level.id);
+      $('resultBest').textContent = best ? (completion?.newBest ? completion.first ? '第一次完成，记下了！ · ' : '刷新个人纪录！ · ' : '') + '个人最好 ' + best.moves + ' 步' : '再装一箱，开始记录个人最好成绩。';
+      $('resultBest').classList.toggle('new-best', !!completion?.newBest);
     }
     updateControls();
   }
@@ -293,13 +308,19 @@
     const piece = pieceById(id);
     if (!piece) return;
     const { w, h } = Rules.size(piece);
-    say(piece.name + ' · ' + w + ' × ' + h + ' 格。' + (w > level.cols || h > level.rows ? '这个方向太长了，点“旋转”试试。' : !piece.inBox ? '拖进纸箱，或点箱内的落点。' : '拖动调整位置，或点箱内的落点。'));
+    say(piece.name + ' · ' + w + ' × ' + h + ' 格。' + (w > level.cols || h > level.rows ? '这个方向太长了，点“旋转”试试。' : !piece.inBox ? '拖进纸箱，出现绿色落点后松手。' : '拖动调整位置，也可以先拿出来。'));
   }
   function commit(next, message) {
     if (next === state) return false;
+    const before = state;
     history.push(Rules.clone(state));
     if (history.length > 100) history.shift();
     state = next;
+    const changedPiece = state.pieces.find(p => { const old = before.pieces.find(item => item.id === p.id); return p.rot !== old.rot || p.inBox !== old.inBox || p.x !== old.x || p.y !== old.y; });
+    const previousPiece = before.pieces.find(p => p.id === changedPiece?.id);
+    const actionType = changedPiece.rot !== previousPiece.rot ? 'rotate' : !changedPiece.inBox ? 'takeOut' : 'place';
+    records.action(state, actionType); audio.play(actionType);
+    assist?.changed(before, state);
     keyboardPlacement = null;
     clearPreview();
     save();
@@ -331,7 +352,6 @@
     document.querySelectorAll('.drag-ghost').forEach(ghost => ghost.remove());
     event.preventDefault();
     stopPileMotion();
-    if (!physical) button.focus({ preventScroll: true });
     selectedId = button.dataset.id;
     keyboardPlacement = null;
     clearPreview();
@@ -344,6 +364,7 @@
     dragging = { pointerId: event.pointerId, id: selectedId, button, startX: event.clientX, startY: event.clientY,
       fractionX: fractions.x, fractionY: fractions.y,
       moved: false, ghost: null, candidate: null, physical: physical === true, captureTarget: physical === true ? waiting : button };
+    if (!physical) button.focus({ preventScroll: true });
     if (physical === true) { pile3d.grab(selectedId, event.clientX, event.clientY); waiting.classList.add('grabbing'); }
     try { dragging.captureTarget.setPointerCapture(event.pointerId); } catch (error) { /* 窗口级事件仍然处理拖放。 */ }
     updateControls();
@@ -423,6 +444,7 @@
       else if (candidate.takeOut) pile3d?.dropAt(current.id, event.clientX, event.clientY);
     } else {
       current.ghost?.remove();
+      audio.play('blocked');
       current.button.classList.remove('snap-back');
       void current.button.offsetWidth;
       current.button.classList.add('snap-back');
@@ -435,6 +457,7 @@
     const piece = pieceById(selectedId);
     const next = Rules.rotate(state, selectedId);
     if (next === state) {
+      audio.play('blocked');
       buttons.get(selectedId).classList.add('snap-back');
       say('转过来会碰到其他包裹，先腾出空间。', 'warning');
       return;
@@ -445,7 +468,10 @@
     if (paused || phase === 'sealing' || !history.length || dragging) return;
     winToken += 1;
     timers.forEach(clearTimeout); timers = [];
+    if (phase === 'finished') { records.begin(history.at(-1)); completion = null; }
     state = history.pop();
+    records.action(state, 'undo'); audio.play('undo');
+    assist?.clearHint();
     phase = 'playing';
     keyboardPlacement = null;
     carton.classList.remove('closing', 'taping', 'labeling');
@@ -454,6 +480,7 @@
   }
   function startSealing() {
     if (phase !== 'playing') return;
+    completion = records.finish(state);
     phase = 'sealing';
     selectedId = null;
     updateControls();
@@ -461,21 +488,24 @@
     const token = ++winToken;
     const later = (delay, fn) => timers.push(setTimeout(() => { if (winToken === token) fn(); }, reducedMotion ? delay / 10 : delay));
     later(160, () => carton.classList.add('closing'));
-    later(850, () => { carton.classList.add('taping'); say('拉好胶带……', 'good'); });
+    later(850, () => { carton.classList.add('taping'); audio.play('seal'); say('拉好胶带……', 'good'); });
     later(1450, () => { carton.classList.add('labeling'); say('贴好运单，准备出发。', 'good'); });
     later(2000, () => {
       phase = 'finished'; save(); render();
+      audio.play('complete');
       $('resultTitle').setAttribute('tabindex', '-1');
       $('resultTitle').focus({ preventScroll: true });
     });
   }
   function reset() {
+    records.pause('restarted'); completion = null;
     stopPileMotion();
     trayPose = 0;
     winToken += 1;
     timers.forEach(clearTimeout); timers = [];
     cancelDrag(true);
-    state = Rules.createState(level.id); history = []; selectedId = null; keyboardPlacement = null; phase = 'playing'; hintIndex = 0;
+    state = Rules.createState(level.id); history = []; selectedId = null; keyboardPlacement = null; phase = 'playing'; assist?.clearHint();
+    records.begin(state);
     pile3d?.reset(state.pieces);
     carton.classList.remove('closing', 'taping', 'labeling');
     clearPreview(); save(); render();
@@ -490,7 +520,8 @@
       const number = document.createElement('span'); number.className = 'order-option-number'; number.textContent = String(config.id).padStart(2, '0');
       const title = document.createElement('strong'); title.textContent = config.title;
       const status = document.createElement('span'); status.className = 'order-option-status';
-      status.textContent = config.id === level.id ? '正在装' : progress.completed.includes(config.id) ? '已完成 · 可重玩' : '去装这一箱';
+      const best = records.best(config.id);
+      status.textContent = best ? '最好 ' + best.moves + ' 步' : config.id === level.id ? '正在装' : progress.completed.includes(config.id) ? '已完成 · 可重玩' : config.pace || '去装这一箱';
       button.setAttribute('aria-current', config.id === level.id ? 'true' : 'false');
       button.append(number, title, status);
       button.addEventListener('click', () => { closeDialogs(); if (config.id !== level.id) switchLevel(config.id); });
@@ -501,10 +532,12 @@
   function switchLevel(id) {
     const config = Rules.getLevel(id);
     if (!config || paused || dragging || phase === 'sealing') return;
+    records.pause('switched'); completion = null;
     save(); stopPileMotion(); cancelDrag(true);
     winToken++; timers.forEach(clearTimeout); timers = [];
-    level = config; selectedId = null; keyboardPlacement = null; hintIndex = 0;
+    level = config; selectedId = null; keyboardPlacement = null; assist?.clearHint();
     restore(); artworkAngles.clear(); current3dLayouts = [];
+    records.begin(state);
     pile3d?.changeOrder(id, state.pieces);
     carton.classList.remove('closing', 'taping', 'labeling');
     clearPreview(); save(); render();
@@ -520,14 +553,17 @@
     stopPileMotion();
     lastDialogFocus = document.activeElement;
     paused = true;
+    records.pause();
     pile3d?.setPaused(true);
     $(id).hidden = false;
+    assist?.update();
     shell.inert = true;
     $(id).querySelector('button').focus();
   }
   function closeDialogs() {
-    $('pauseOverlay').hidden = true; $('resetOverlay').hidden = true; $('levelOverlay').hidden = true;
+    document.querySelectorAll('.overlay').forEach(element => { element.hidden = true; });
     paused = false; shell.inert = false;
+    if (!document.hidden) records.resume();
     pile3d?.setPaused(false);
     updateControls();
     if (lastDialogFocus && lastDialogFocus.isConnected && !lastDialogFocus.disabled) lastDialogFocus.focus({ preventScroll: true });
@@ -571,15 +607,16 @@
   window.addEventListener('pointercancel', event => { if (dragging && event.pointerId === dragging.pointerId) cancelDrag(); });
   window.addEventListener('lostpointercapture', event => { if (dragging && event.pointerId === dragging.pointerId) cancelDrag(true); });
   window.addEventListener('blur', () => cancelDrag(true));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelDrag(true); save(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelDrag(true); save(); records.pause(); } else if (!paused) records.resume(); });
   window.addEventListener('resize', () => { stopPileMotion(); cancelDrag(true); keyboardPlacement = null; clearPreview(); render(); });
-  window.addEventListener('pagehide', save);
+  window.addEventListener('pagehide', () => { save(); records.pause(); });
+  window.addEventListener('pageshow', () => { if (!paused && !document.hidden) records.resume(); });
   document.addEventListener('keydown', event => {
     if (paused) {
       const overlay = [...document.querySelectorAll('.overlay')].find(element => !element.hidden);
       if (event.key === 'Escape') { event.preventDefault(); closeDialogs(); }
       if (event.key === 'Tab') {
-        const focusable = [...overlay.querySelectorAll('button,a[href]')];
+        const focusable = [...overlay.querySelectorAll('button,a[href]')].filter(element => !element.disabled && element.getClientRects().length);
         if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1).focus(); }
         else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus(); }
       }
@@ -621,6 +658,7 @@
   function shakeTray() {
     if (phase !== 'playing' || paused || dragging || pileMoving || !state.pieces.some(piece => !piece.inBox)) return;
     trayPose = (trayPose + 1) % TRAY_POSE_COUNT;
+    assist?.clearHint();
     selectedId = null;
     keyboardPlacement = null;
     clearPreview();
@@ -653,11 +691,8 @@
   bindAction('resumeBtn', closeDialogs);
   bindAction('cancelReset', closeDialogs);
   bindAction('confirmReset', () => { closeDialogs(); reset(); });
-  bindAction('hintBtn', () => {
-    closeDialogs();
-    const hints = level.hints;
-    say(hints[Math.min(hintIndex++, hints.length - 1)]);
-  });
+  bindAction('hintBtn', () => { closeDialogs(); assist?.requestHint(); });
+  bindAction('quickHintBtn', () => assist?.requestHint());
   function physicalLayouts(layouts) {
     current3dLayouts = layouts;
     for (const layout of layouts) {
@@ -665,28 +700,84 @@
       Object.assign(button.style, { left: layout.x + 'px', top: layout.y + 'px', width: Math.max(44, layout.w) + 'px', height: Math.max(44, layout.h) + 'px' });
     }
   }
+  let physicalEventsBound = false;
   function createPhysicalTray() {
+    if (settings.quality === 'flat') return;
     try {
-      pile3d = window.ParcelPile3D?.create({ container: waiting, reducedMotion, storageId: level.id, storageRevision: level.revision, onFrame: physicalLayouts, onError: fallbackTray }) || null;
+      pile3d = window.ParcelPile3D?.create({ container: waiting, reducedMotion, quality: settings.quality, storageId: level.id, storageRevision: level.revision, onFrame: physicalLayouts, onError: fallbackTray }) || null;
     } catch (error) { pile3d = null; }
-    if (!pile3d) return;
+    if (!pile3d) { waiting.classList.remove('pile-3d'); waiting.querySelector('.pile-canvas')?.remove(); return; }
+    if (physicalEventsBound) return;
+    physicalEventsBound = true;
     waiting.addEventListener('pointerdown', event => {
       if (!pile3d || !event.target.classList.contains('pile-canvas') || paused || dragging || phase !== 'playing') return;
       const hit = pile3d.pick(event.clientX, event.clientY);
       if (hit && buttons.has(hit.id)) beginPieceDrag(event, buttons.get(hit.id), true);
     });
     window.addEventListener('resize', () => pile3d?.resize());
-    Object.defineProperty(window, 'ParcelExperience', { configurable: true, value: Object.freeze({
-      inspect: () => ({ mode: pile3d ? '3d' : '2d', levelId: level.id, cols: level.cols, rows: level.rows, fixed: Rules.clone(level.fixed || []), state: Rules.clone(state), historyLength: history.length, completed: [...progress.completed], phase, paused, selectedId, dragging: dragging?.id || null, ...pile3d?.diagnostics(), layouts: current3dLayouts.map(l => ({ ...l })) }),
-      hitTest: (x, y) => pile3d?.pick(x, y)?.id || null
-    }) });
   }
   function fallbackTray() {
     cancelDrag(true); pile3d?.dispose(); pile3d = null;
     waiting.classList.remove('pile-3d'); waiting.querySelector('.pile-canvas')?.remove();
     render(); say('当前设备已切回平面模式，可以继续装箱。');
   }
+  function syncSettings() {
+    $('soundToggle').setAttribute('aria-pressed', String(!settings.muted));
+    $('soundToggle').textContent = settings.muted ? '已静音' : '已开启';
+    document.querySelectorAll('[data-quality]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quality === settings.quality)));
+    $('qualityNote').textContent = settings.quality === 'flat' ? '平面模式保留全部关卡和操作，随时可以切回。' : settings.quality === 'smooth' ? '流畅模式减少阴影与画面像素，物品大小和操作不变。' : '标准模式保留柔和阴影。手机感觉卡时，可以试试流畅或平面。';
+  }
+  function saveSettings() {
+    try { store.writeJson(SETTINGS_KEY, settings); $('settingsStatus').textContent = '设置已保存。'; }
+    catch (error) { $('settingsStatus').textContent = '本次设置已生效，浏览器暂时不能保存。'; }
+    syncSettings();
+  }
+  function setQuality(value) {
+    if (!paused || !['standard', 'smooth', 'flat'].includes(value) || phase === 'sealing') return;
+    cancelDrag(true); stopPileMotion(); assist?.clearHint(); settings.quality = value; current3dLayouts = [];
+    if (value === 'flat') { pile3d?.dispose(); pile3d = null; waiting.classList.remove('pile-3d'); }
+    else if (pile3d) pile3d.setQuality(value);
+    else createPhysicalTray();
+    render(); pile3d?.setPaused(true);
+    saveSettings();
+    if (value !== 'flat' && !pile3d) $('settingsStatus').textContent = '当前设备暂时使用平面模式，所有关卡仍可继续。';
+  }
+  function showRecords() {
+    $('clearRecordsConfirm').hidden = true;
+    const data = records.snapshot(), completed = data.attempts.filter(a => a.status === 'completed').length;
+    $('recordsSummary').textContent = '已记录 ' + data.attempts.length + ' 次试玩 · 完成 ' + completed + ' 次';
+    $('recordsStatus').textContent = data.storageOk ? '' : '当前浏览器不能保存，记录暂留在本次页面中，请及时导出。';
+    $('recordsList').replaceChildren();
+    for (const config of Rules.LEVELS) {
+      const best = records.best(config.id);
+      const row = document.createElement('div'), title = document.createElement('span'), value = document.createElement('strong');
+      title.textContent = String(config.id).padStart(2, '0') + ' · ' + config.title; value.textContent = best ? best.moves + ' 步' : '待完成';
+      row.append(title, value); $('recordsList').append(row);
+    }
+  }
+  bindAction('settingsBtn', () => { closeDialogs(); syncSettings(); $('settingsStatus').textContent = ''; openDialog('settingsOverlay'); });
+  bindAction('closeSettingsBtn', closeDialogs);
+  bindAction('soundToggle', () => { settings.muted = !settings.muted; audio.setMuted(settings.muted); saveSettings(); if (!settings.muted) audio.play('place'); });
+  document.querySelectorAll('[data-quality]').forEach(button => button.addEventListener('click', () => setQuality(button.dataset.quality)));
+  bindAction('recordsBtn', () => { closeDialogs(); openDialog('recordsOverlay'); showRecords(); });
+  bindAction('closeRecordsBtn', closeDialogs);
+  bindAction('exportRecordsBtn', () => {
+    const csv = records.csv(), blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = '就差这一件-试玩记录-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+    $('recordsStatus').textContent = '已生成导出文件，请在浏览器下载中查看。';
+  });
+  bindAction('clearRecordsBtn', () => { $('clearRecordsConfirm').hidden = false; $('confirmClearRecords').focus(); });
+  bindAction('cancelClearRecords', () => { $('clearRecordsConfirm').hidden = true; $('clearRecordsBtn').focus(); });
+  bindAction('confirmClearRecords', () => { records.clear(state); completion = null; showRecords(); render(); $('recordsStatus').textContent = '记录与个人最好成绩已清除，当前这一单继续单独记录。'; $('clearRecordsBtn').focus(); });
+  const resultBest = document.createElement('p'); resultBest.id = 'resultBest'; resultBest.className = 'result-best'; resultBest.setAttribute('role', 'status'); $('resultText').after(resultBest);
   createPhysicalTray();
+  const readExperience = () => ({ mode: pile3d ? '3d' : '2d', levelId: level.id, cols: level.cols, rows: level.rows, fixed: Rules.clone(level.fixed || []), state: Rules.clone(state), historyLength: history.length, completed: [...progress.completed], phase, paused, selectedId, dragging: dragging?.id || null, settings: { ...settings }, audio: audio.inspect(), best: records.best(level.id), ...pile3d?.diagnostics(), layouts: current3dLayouts.map(l => ({ ...l })), assist: assist?.diagnostics() });
+  Object.defineProperty(window, 'ParcelExperience', { configurable: true, value: Object.freeze({ inspect: readExperience, hitTest: (x, y) => pile3d?.pick(x, y)?.id || null }) });
+  let assistLayoutFrame = 0;
+  assist = window.ParcelAssist.create({ read: readExperience, buttons, grid, waiting, store, say, onHint: () => records.action(state, 'hint'), onLayout: () => {
+    cancelAnimationFrame(assistLayoutFrame);
+    assistLayoutFrame = requestAnimationFrame(() => { assistLayoutFrame = 0; if (!dragging) render(); });
+  } });
   render();
   if (Rules.solved(state)) save();
   if (phase === 'finished') say('这一箱已经装好了。');

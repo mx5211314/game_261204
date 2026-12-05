@@ -153,6 +153,7 @@ PROPOSALS.push({
     '<section class="content-section"><h3>验证范围</h3><p>规则验证覆盖5040种参考装入顺序和8步解；浏览器检查覆盖新模型、固定占位、直接拿放、旋转、缺口拿取、撤销、三关续玩、封箱与七种窗口尺寸。<a href="third-level-rules-results.json" target="_blank" rel="noopener">规则结果</a> · <a href="third-level-browser-results.json" target="_blank" rel="noopener">浏览器结果</a></p><p>实体手机和目标平台体验仍待验证。本项供你实际验收，不因设计通过自动勾选。个人认证继续后置，本轮新增现金支出0元。</p></section>'
 });
 
+PROPOSALS.find(item => item.id === 'gameplay').content = '<div class="decision-excerpt"><strong>2026-12-05 · 十关试玩已制作：</strong>第四至第十关加入重复实例、粉色积木、茶罐、杯子与固定角落包裹。音效、个人最好成绩、画面模式和本地记录可在暂停菜单体验。新增成品待实际体验，原审核记录保留。<a href="game.html?level=4">试玩第四关起 →</a> · <a href="LEVEL-DESIGN.md">查看十关内容</a></div>' + PROPOSALS.find(item => item.id === 'gameplay').content;
 const $ = id => document.getElementById(id);
 let activeId = location.hash.slice(1);
 if (!PROPOSALS.some(proposal => proposal.id === activeId)) activeId = 'gameplay';

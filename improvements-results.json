@@ -1,0 +1,93 @@
+{
+  "checkedOn": "2026-12-05T06:34:50.898Z",
+  "levels": [
+    {
+      "id": 1,
+      "title": "从空箱开始",
+      "pieces": 4,
+      "area": 14,
+      "moves": 4,
+      "rotations": 0
+    },
+    {
+      "id": 2,
+      "title": "周末大打包",
+      "pieces": 7,
+      "area": 20,
+      "moves": 8,
+      "rotations": 1
+    },
+    {
+      "id": 3,
+      "title": "出门露营",
+      "pieces": 7,
+      "area": 19,
+      "moves": 8,
+      "rotations": 1
+    },
+    {
+      "id": 4,
+      "title": "玩具收纳日",
+      "pieces": 8,
+      "area": 20,
+      "moves": 8,
+      "rotations": 0
+    },
+    {
+      "id": 5,
+      "title": "玩具寄给你",
+      "pieces": 8,
+      "area": 25,
+      "moves": 9,
+      "rotations": 1
+    },
+    {
+      "id": 6,
+      "title": "茶点时间",
+      "pieces": 8,
+      "area": 15,
+      "moves": 8,
+      "rotations": 0
+    },
+    {
+      "id": 7,
+      "title": "长条太多了",
+      "pieces": 9,
+      "area": 25,
+      "moves": 10,
+      "rotations": 1
+    },
+    {
+      "id": 8,
+      "title": "箱角有占位",
+      "pieces": 9,
+      "area": 23,
+      "moves": 9,
+      "rotations": 0
+    },
+    {
+      "id": 9,
+      "title": "帮朋友搬家",
+      "pieces": 10,
+      "area": 25,
+      "moves": 10,
+      "rotations": 0
+    },
+    {
+      "id": 10,
+      "title": "一箱全带走",
+      "pieces": 10,
+      "area": 23,
+      "moves": 10,
+      "rotations": 0
+    }
+  ],
+  "checks": [
+    "十关均可逐条按提示完成；第二、三关各8步，120组部分摆放可继续，固定占位与素材齐备",
+    "4000组平面托盘混合朝向在固定两层内，物品点击区域不小于44px",
+    "个人最好成绩刷新保留且较差成绩不覆盖；重复通关不重复计数，暂停不计时，记录可续接、限量、导出和独立清除，禁用存储仍可用"
+  ],
+  "samples": 120,
+  "trayLayouts": 4000,
+  "passed": true
+}

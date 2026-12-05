@@ -2,7 +2,7 @@
   "checkedOn": "2026-12-04",
   "status": "playable-pending-user-acceptance",
   "passed": true,
-  "formalPlayableLevels": 3,
+  "formalPlayableLevels": 10,
   "level": {
     "id": 3,
     "title": "出门露营",

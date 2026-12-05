@@ -12,7 +12,10 @@ const SPECS = {
   camera: { size: [.84, .64, .89], mass: .35, pos: [-.64, .45, .70], color: 0xb7bdad },
   blocks: { size: [1.80, .53, 1.80], mass: .5, pos: [2.25, .6, -.88], color: 0xdcb273 },
   thermos: { size: [2.82, .84, .84], mass: .55, pos: [-1.6, .65, 1.25], color: 0x628c7c },
-  lamp: { size: [2.76, .58, 1.80], mass: .48, pos: [2.1, .65, -.75], color: 0xd6c18b }
+  lamp: { size: [2.76, .58, 1.80], mass: .48, pos: [2.1, .65, -.75], color: 0xd6c18b },
+  blocksRose: { size: [1.80, .53, 1.80], mass: .5, pos: [0, .7, 0], color: 0xcb8d85 },
+  tea: { size: [.89, .65, .89], mass: .26, pos: [0, .5, 0], color: 0x8fa487 },
+  cup: { size: [.89, .58, .89], mass: .25, pos: [1, .5, 0], color: 0xc18c72 }
 };
 const START_LAYOUTS = {
   1: { cake: [-2.40, .50, -.65], gift: [.10, .65, -.65], shoes: [2.45, .45, 1.02], umbrella: [-1.10, .30, 1.65] },
@@ -116,13 +119,34 @@ function createModel(id) {
     rounded(group, [.20, .10, .018], [-.22, .105, .21], cream, .02);
     const screen = rounded(group, [.45, .245, .015], [-.05, -.01, -.35], dark, .025);
     rounded(group, [.33, .16, .018], [screen.position.x, .0, -.361], material(0x91abb0), .02);
-  } else if (id === 'blocks') {
-    const wood = material(0xd7ae76), red = material(0xbd765b), blue = material(0x7d9d9a);
+  } else if (id === 'blocks' || id === 'blocksRose') {
+    const rose = id === 'blocksRose';
+    const wood = material(rose ? 0xe3b0a2 : 0xd7ae76), red = material(rose ? 0xc3827b : 0xbd765b), blue = material(rose ? 0xd79a91 : 0x7d9d9a);
     for (const [x, z, color] of [[-.45, -.45, wood], [-.45, .45, red], [.45, .45, blue]]) {
       rounded(group, [.90, .44, .90], [x, 0, z], color, .055);
       const stud = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, .075, 16), color);
       stud.position.set(x, .255, z); stud.castShadow = true; group.add(stud);
       rounded(group, [.54, .02, .035], [x, -.231, z], wood, .008);
+    }
+  } else if (id === 'tea' || id === 'cup') {
+    // 方形垫盒明确表示一格占位，圆形外观不会暗示可以挤进半格。
+    rounded(group, [.89, .065, .89], [0, -.27, 0], material(0xe1d3b0), .045);
+    if (id === 'tea') {
+      const tin = new THREE.Mesh(new THREE.CylinderGeometry(.345, .345, .48, 24), material(0x78917b));
+      tin.castShadow = true; tin.position.y = .015; group.add(tin);
+      const lid = new THREE.Mesh(new THREE.CylinderGeometry(.365, .365, .075, 24), material(0xa4b795));
+      lid.position.y = .292; lid.castShadow = true; group.add(lid);
+      const leaf = rounded(group, [.105, .012, .28], [0, .337, 0], material(0x698563), .04); leaf.rotation.y = .5;
+    } else {
+      const pottery = material(0xc58d73);
+      const shell = new THREE.Mesh(new THREE.CylinderGeometry(.30, .27, .45, 24), pottery);
+      shell.position.set(-.06, -.015, 0); shell.castShadow = true; group.add(shell);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(.281, .035, 8, 28), material(0xefddba));
+      rim.rotation.x = Math.PI / 2; rim.position.set(-.06, .215, 0); group.add(rim);
+      const drink = new THREE.Mesh(new THREE.CylinderGeometry(.252, .252, .012, 24), material(0x956c4d));
+      drink.position.set(-.06, .197, 0); group.add(drink);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(.139, .043, 8, 24), pottery);
+      handle.rotation.y = Math.PI / 2; handle.position.set(.265, .045, 0); handle.castShadow = true; group.add(handle);
     }
   } else if (id === 'thermos') {
     const green = material(0x638c7d), pale = material(0xaec7b5), capMat = material(0xcfbc98);
@@ -186,7 +210,9 @@ function disposeModel(group) {
   });
 }
 
-function create({ container, reducedMotion = false, storageId = 1, storageRevision = 1, onFrame, onError }) {
+function create({ container, reducedMotion = false, quality = 'standard', storageId = 1, storageRevision = 1, onFrame, onError }) {
+  let renderQuality = quality === 'smooth' ? 'smooth' : 'standard';
+  const pixelRatio = () => renderQuality === 'smooth' ? 1 : Math.min(window.devicePixelRatio || 1, 1.75);
   const store = window.ParcelStorage.createStore({ getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
   const orderStorageKey = window.ParcelStorage.physicalKey;
   let orderId = storageId;
@@ -195,8 +221,8 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); }
   catch (error) { return null; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(pixelRatio());
+  renderer.shadowMap.enabled = renderQuality !== 'smooth'; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   container.prepend(canvas); container.classList.add('pile-3d');
@@ -244,7 +270,7 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     renderer.render(imageScene, imageCamera);
     const url = renderer.domElement.toDataURL('image/png'); packingImages.set(id, url);
     imageScene.remove(model); disposeModel(model);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(pixelRatio());
     if (width && height) renderer.setSize(width, height, false);
     dirty = true; return url;
   }
@@ -275,7 +301,13 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
       return { id: piece.id, turn, w: turn % 2 ? z : x, h: turn % 2 ? x : z };
     });
     // 同类多个实例也使用各自的位置；初始最多两层，托盘物理边界不变。
-    const slots = window.ParcelTrayLayout.arrange(footprints, 7.96, 4.06, { padding: .08, gap: .10 });
+    let slots;
+    try { slots = window.ParcelTrayLayout.arrange(footprints, 7.96, 4.06, { padding: .08, gap: .10 }); }
+    catch (error) {
+      // 托盘内姿态和装箱朝向独立；密集组合转成平放姿态，保留原装箱方向。
+      for (const shape of footprints) { const piece = pieces.find(p => p.id === shape.id), [x, , z] = SPECS[window.ParcelPuzzle.type(piece)].size.map(v => v * 1.12); shape.w = x; shape.h = z; shape.turn = 0; }
+      slots = window.ParcelTrayLayout.arrange(footprints, 7.96, 4.06, { padding: .08, gap: .10 });
+    }
     return new Map(slots.map(slot => {
       const piece = pieces.find(item => item.id === slot.id);
       const height = SPECS[window.ParcelPuzzle.type(piece)].size[1] * 1.12;
@@ -290,7 +322,7 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     mesh.userData.pieceId = piece.id; mesh.traverse(child => { if (child.isMesh) child.userData.pieceId = piece.id; });
     scene.add(mesh);
     const body = new CANNON.Body({ mass: spec.mass, material: bodyMat, linearDamping: .28, angularDamping: .38, sleepSpeedLimit: .30, sleepTimeLimit: .8 });
-    if (type === 'blocks') {
+    if (type === 'blocks' || type === 'blocksRose') {
       // L形由三块实体组成，缺口在物理托盘里也真实存在。
       for (const [x, z] of [[-.45, -.45], [-.45, .45], [.45, .45]]) body.addShape(new CANNON.Box(new CANNON.Vec3(.45 * 1.12, .265 * 1.12, .45 * 1.12)), new CANNON.Vec3(x * 1.12, 0, z * 1.12));
     } else if (type === 'lamp') {
@@ -500,21 +532,26 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
       records.clear(); selected = null; api.sync(pieces);
     },
     setPaused(value) { paused = value; if (paused) { release({ cancel: true }); if (frame) cancelAnimationFrame(frame); frame = 0; previousTime = 0; savePhysical(); } else { previousTime = 0; requestFrame(); } },
+    setQuality(value) { renderQuality = value === 'smooth' ? 'smooth' : 'standard'; renderer.shadowMap.enabled = renderQuality !== 'smooth'; renderer.setPixelRatio(pixelRatio()); if (width && height) renderer.setSize(width, height, false); scene.traverse(object => { if (object.isMesh) for (const mat of Array.isArray(object.material) ? object.material : [object.material]) mat.needsUpdate = true; }); dirty = true; requestFrame(); },
     diagnostics() {
-      return { renderer: 'WebGL / Three.js', physics: 'cannon-es / 3D rigid bodies', bodyCount: records.size, collisionCount, shakeCount, framesRendered, physicsSteps, paused, held: held?.record.mesh.userData.pieceId || null, width, height, sleeping: [...records.values()].every(r => r.body.sleepState === CANNON.Body.SLEEPING), items: [...records].map(([id, r]) => ({ id, position: r.body.position.toArray(), quaternion: r.body.quaternion.toArray(), velocity: r.body.velocity.toArray(), angularVelocity: r.body.angularVelocity.toArray(), sleepState: r.body.sleepState, rot: r.rot, visible: r.mesh.visible, collisionShapes: r.body.shapes.length })) };
+      return { renderer: 'WebGL / Three.js', quality: renderQuality, pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, physics: 'cannon-es / 3D rigid bodies', bodyCount: records.size, collisionCount, shakeCount, framesRendered, physicsSteps, paused, held: held?.record.mesh.userData.pieceId || null, width, height, sleeping: [...records.values()].every(r => r.body.sleepState === CANNON.Body.SLEEPING), items: [...records].map(([id, r]) => ({ id, position: r.body.position.toArray(), quaternion: r.body.quaternion.toArray(), velocity: r.body.velocity.toArray(), angularVelocity: r.body.angularVelocity.toArray(), sleepState: r.body.sleepState, rot: r.rot, visible: r.mesh.visible, collisionShapes: r.body.shapes.length })) };
     },
     resize,
     dispose() {
       if (disposed) return;
-      release({ cancel: true }); disposed = true; observer.disconnect();
+      release({ cancel: true }); savePhysical(); disposed = true; observer.disconnect();
       if (frame) cancelAnimationFrame(frame); frame = 0;
       for (const r of records.values()) disposeModel(r.mesh);
-      records.clear(); renderer.dispose(); canvas.remove();
+      for (const r of records.values()) scene.remove(r.mesh);
+      records.clear(); disposeModel(scene); disposeModel(imageScene); renderer.dispose(); canvas.remove();
+      document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('pagehide', onPageHide);
     }
   };
   const observer = new ResizeObserver(resize); observer.observe(container);
-  document.addEventListener('visibilitychange', () => { if (disposed) return; if (document.hidden) { release({ cancel: true }); savePhysical(); if (frame) cancelAnimationFrame(frame); frame = 0; previousTime = 0; } else requestFrame(); });
-  window.addEventListener('pagehide', () => { if (!disposed) savePhysical(); });
+  function onVisibility() { if (disposed) return; if (document.hidden) { release({ cancel: true }); savePhysical(); if (frame) cancelAnimationFrame(frame); frame = 0; previousTime = 0; } else requestFrame(); }
+  function onPageHide() { if (!disposed) savePhysical(); }
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', onPageHide);
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); api.setPaused(true); onError?.(); });
   resize(); return api;
 }

@@ -1,27 +1,27 @@
 {
-  "checkedOn": "2026-12-04",
+  "checkedOn": "2026-12-05",
   "timezone": "Asia/Shanghai",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "stage": "browser-prototype-release-preparation",
-  "playableLevels": 3,
+  "playableLevels": 10,
   "secondLevelUserAcceptance": "pending",
   "thirdLevel": "design-approved-pending-gameplay-acceptance",
   "staticRuntimeFiles": [
     {
       "file": "game.html",
-      "bytes": 7452
+      "bytes": 10985
     },
     {
       "file": "game.js",
-      "bytes": 39092
+      "bytes": 47158
     },
     {
       "file": "game.css",
-      "bytes": 25991
+      "bytes": 31982
     },
     {
       "file": "puzzle-rules.js",
-      "bytes": 9592
+      "bytes": 13473
     },
     {
       "file": "parcel-storage.js",
@@ -33,7 +33,7 @@
     },
     {
       "file": "vendor/pile3d.bundle.js",
-      "bytes": 601801
+      "bytes": 605703
     },
     {
       "file": "vendor/THREE-LICENSE.txt",
@@ -94,9 +94,65 @@
     {
       "file": "assets/umbrella.svg",
       "bytes": 1312
+    },
+    {
+      "file": "play-records.js",
+      "bytes": 5797
+    },
+    {
+      "file": "game-audio.js",
+      "bytes": 3604
+    },
+    {
+      "file": "hint-engine.js",
+      "bytes": 5355
+    },
+    {
+      "file": "hint-worker.js",
+      "bytes": 330
+    },
+    {
+      "file": "play-assist.js",
+      "bytes": 10828
+    },
+    {
+      "file": "phone.html",
+      "bytes": 1539
+    },
+    {
+      "file": "phone.css",
+      "bytes": 1649
+    },
+    {
+      "file": "phone.js",
+      "bytes": 2340
+    },
+    {
+      "file": "vendor/qrcode.js",
+      "bytes": 56694
+    },
+    {
+      "file": "vendor/QRCODE-LICENSE.txt",
+      "bytes": 1071
+    },
+    {
+      "file": "assets/blocksRose.svg",
+      "bytes": 537
+    },
+    {
+      "file": "assets/corner-parcel.svg",
+      "bytes": 458
+    },
+    {
+      "file": "assets/cup.svg",
+      "bytes": 631
+    },
+    {
+      "file": "assets/tea.svg",
+      "bytes": 463
     }
   ],
-  "staticRuntimeBytes": 705289,
+  "staticRuntimeBytes": 821958,
   "platformProjects": [],
   "firstPlatform": null,
   "recommendedFirstPlatform": "douyin",
@@ -151,16 +207,18 @@
     "目标平台画布UI、触摸与生命周期适配",
     "实体手机与目标小游戏运行环境验收",
     "广告资格、SDK接入、结算和收入验证",
-    "按目标平台核实资质、备案、提审与实际费用"
+    "按目标平台核实资质、备案、提审与实际费用",
+    "第四至第十关与声音、画面、纪录功能的用户实际体验"
   ],
   "notes": [
     "第三关设计于2026-12-04 18:10北京时间在审核台通过，原始导出见archive/third-design-approval-2026-12-04.md",
     "第三关已制作成可玩版本，设计批准不代表成品体验验收通过",
     "3D与平面兼容模式在独立隔离浏览器测试；模拟不等同于实体手机或平台验收",
-    "2D兼容测试使用临时validation-third-flat.html，交付页面不含临时测试资源",
-    "完整规则npm run check已通过；遗留浏览器全量套件未在本轮重新运行",
     "开发者个人认证继续后置；无平台工程、登录、AppID、真实广告SDK或收入验证",
-    "本轮新增现金支出0元，正式发布与广告能否全程免费未验证"
+    "本轮新增现金支出0元，正式发布与广告能否全程免费未验证",
+    "2026-12-05：十关3D界面通关、120组部分摆放、4000组托盘朝向、声音画面与记录导出自动化检查通过；原引导、拖放边界与固定托盘回归通过",
+    "切换或导航出现零宽resize时等待尺寸恢复，避免平面托盘排布报错",
+    "原审核批准状态独立保留；没有代用户验收第四至第十关"
   ],
   "thirdLevelProposal": {
     "version": "V1",
@@ -197,11 +255,46 @@
     "accountRequiredForCurrentWork": false
   },
   "latestBrowserValidation": {
-    "file": "third-level-browser-results.json",
+    "file": "improvements-browser-results.json",
     "passed": true,
     "automatedFullLegacySuitesRerun": false,
     "simulatedBrowserChecksRun": true,
+    "regressionReports": [
+      "assistance-browser-results.json",
+      "drag-boundary-results.json",
+      "bounded-tray-results.json"
+    ],
     "physicalDeviceAcceptance": false,
     "platformRuntimeTested": false
+  },
+  "fourthToTenthUserAcceptance": "pending",
+  "features": {
+    "hintRotationPreference": true,
+    "synthesizedAudio": true,
+    "persistentMute": true,
+    "personalBestMoves": true,
+    "qualityModes": [
+      "standard",
+      "smooth",
+      "flat"
+    ],
+    "localPlayRecords": {
+      "limit": 200,
+      "csvExport": true,
+      "upload": false,
+      "excludeDialogsAndBackground": true
+    },
+    "newItems": [
+      "blocksRose",
+      "tea",
+      "cup"
+    ],
+    "newFixedParcel": true
+  },
+  "latestRulesValidation": {
+    "file": "improvements-results.json",
+    "passed": true,
+    "partialStates": 120,
+    "trayLayouts": 4000
   }
 }

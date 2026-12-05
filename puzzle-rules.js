@@ -16,6 +16,9 @@
     blocks: { name: 'L形积木', shape: [2, 2], cells: [[0, 0], [0, 1], [1, 1]] },
     thermos: { name: '保温水壶', shape: [3, 1] },
     lamp: { name: 'T形露营灯', shape: [3, 2], cells: [[0, 0], [1, 0], [2, 0], [1, 1]] },
+    blocksRose: { name: '粉色L形积木', shape: [2, 2], cells: [[0, 0], [0, 1], [1, 1]] },
+    tea: { name: '小茶罐', shape: [1, 1] },
+    cup: { name: '马克杯', shape: [1, 1] },
     ...additionalCatalog
   };
   const baseLevels = [
@@ -43,6 +46,43 @@
       note: '冰袋别动，灯和水壶也得带上。',
       intro: '冰袋已固定。把其余七件围着它装好，物品都可以旋转。',
       hints: ['冰袋周围不连成大块，先给蛋糕留出两行两列。', '试试把长水壶竖在最右边。', 'T形灯下方的两个空角可以与积木、书拼起来。']
+    },
+    {
+      id: 4, revision: 1, title: '玩具收纳日', cols: 5, rows: 4, pace: '熟悉的形状',
+      items: ['lamp', 'blocks', { id: 'blocks-2', type: 'blocks', name: '另一组L形积木' }, 'gift', 'books', { id: 'books-2', type: 'books', name: '另一摞书' }, 'camera', { id: 'camera-2', type: 'camera', name: '另一台相机' }],
+      subtitle: '熟悉的形状，这次有两件。', note: '两组积木、两摞书，两台相机也各有位置。', intro: '同样的物品也能分别拿起，先想想L形缺口怎样拼在一起。'
+    },
+    {
+      id: 5, revision: 1, title: '玩具寄给你', cols: 5, rows: 5, pace: '拼合挑战',
+      items: ['blocks', 'blocksRose', 'gift', 'cake', 'lamp', 'thermos', 'books', 'shoes'],
+      subtitle: '粉色积木来了，和老朋友拼一箱。', note: '粉色与木色积木都是L形，各自占三格。', intro: '箱子多了一行，物品也换了组合。先给大方盒留出完整空间。'
+    },
+    {
+      id: 6, revision: 1, title: '茶点时间', cols: 4, rows: 4, pace: '轻松一箱',
+      items: ['cake', 'gift', 'books', 'tea', 'cup', { id: 'tea-2', type: 'tea', name: '另一罐茶' }, { id: 'cup-2', type: 'cup', name: '第二只马克杯' }, { id: 'cup-3', type: 'cup', name: '第三只马克杯' }],
+      subtitle: '留一格空隙，慢慢装好下午茶。', note: '茶罐和杯子各占一格，不用把空隙填满。', intro: '这一箱轻松一点。杯子和茶罐都是一格，装下全部物品就好。'
+    },
+    {
+      id: 7, revision: 1, title: '长条太多了', cols: 5, rows: 5, pace: '长短搭配',
+      items: ['umbrella', 'thermos', { id: 'thermos-2', type: 'thermos', name: '另一只水壶' }, 'books', { id: 'books-2', type: 'books', name: '另一摞书' }, 'shoes', { id: 'shoes-2', type: 'shoes', name: '另一只鞋盒' }, 'cake', 'blocks'],
+      subtitle: '长伞、水壶和书，横着还是竖着？', note: '先给长件留通道，再用短件补齐。', intro: '九件里有七件长条。试着按长短分区，不必都朝同一个方向。'
+    },
+    {
+      id: 8, revision: 1, title: '箱角有占位', cols: 5, rows: 5, pace: '绕开箱角',
+      items: ['cake', 'gift', 'lamp', 'blocks', 'thermos', 'books', 'camera', 'cup', 'tea'],
+      fixed: [{ id: 'corner-parcel', name: '固定角落包裹', x: 0, y: 0, cells: [[0, 0], [1, 0]] }],
+      subtitle: '左上角两格，已经有人住了。', note: '角落包裹已封好，围着它装其余九件。', intro: '左上角的包裹固定占两格。给蛋糕和礼物盒另找一块完整空间。'
+    },
+    {
+      id: 9, revision: 1, title: '帮朋友搬家', cols: 5, rows: 5, pace: '十件综合',
+      items: ['cake', 'gift', 'blocks', 'blocksRose', 'thermos', 'books', 'shoes', { id: 'books-2', type: 'books', name: '朋友的另一摞书' }, 'camera', 'cup'],
+      subtitle: '十件熟悉的小东西，一起带走。', note: '同类物品各自拿放，先拿大件再补空角。', intro: '这是十件的综合整理。托盘大小不变，可以先拿上层，或晃一晃。'
+    },
+    {
+      id: 10, revision: 1, title: '一箱全带走', cols: 5, rows: 5, pace: '最后一箱',
+      items: ['cake', 'lamp', 'blocks', 'blocksRose', 'books', 'shoes', { id: 'books-2', type: 'books', name: '另一摞书' }, 'tea', 'cup', 'camera'],
+      fixed: [{ id: 'corner-parcel', name: '固定角落包裹', x: 3, y: 4, cells: [[0, 0], [1, 0]] }],
+      subtitle: '这次，把熟悉的轮廓全用起来。', note: '右下角两格固定，十件小物都要找到家。', intro: '最后一箱没有新规则。用已经熟悉的旋转、拼角和留空间，把它们全带走。'
     }
   ];
   const LEVELS = [...new Map([...baseLevels, ...additionalLevels].map(level => [level.id, level])).values()];

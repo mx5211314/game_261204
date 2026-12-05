@@ -1,0 +1,60 @@
+{
+  "checkedOn": "2026-12-05",
+  "checks": [
+    "首次引导在五种窗口可见、无横向溢出，常见高屏操作栏在首屏，托盘模型完整",
+    "原生触摸成功放入首件后结束拿放引导，旋转引导按操作出现并跨刷新记住",
+    "工作线程提示依次给思路、标物件、示落点，提示不计步，撤销会清除过期建议",
+    "暂停菜单也可获取同一套提示，弹窗期间引导不遮挡操作",
+    "平面模式无解局面会标出应拿出的蛋糕；跳过引导跨刷新保存",
+    "平面兼容与键盘操作逐条执行提示，三关均完成封箱",
+    "旧第二关存档原样恢复；手机页显示局域网地址与本地生成二维码",
+    "直接打开本地 HTML 也可使用提示，不依赖账号或联网",
+    "存储被禁用时仍可操作，引导不会掩盖无法保存的提醒"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "panel": 202.46875,
+      "height": 568,
+      "controls": 740.46875,
+      "clipped": []
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "panel": 192.1875,
+      "height": 640,
+      "controls": 730.1875,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "panel": 220,
+      "height": 844,
+      "controls": 765,
+      "clipped": []
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "panel": 220,
+      "height": 932,
+      "controls": 765,
+      "clipped": []
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "panel": 248,
+      "height": 1000,
+      "controls": 793,
+      "clipped": []
+    }
+  ],
+  "physicalDeviceAcceptance": false,
+  "passed": true,
+  "qrDecodedInBrowser": false
+}

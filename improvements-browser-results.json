@@ -1,0 +1,329 @@
+{
+  "checkedOn": "2026-12-05T06:27:56.314Z",
+  "checks": [
+    "3D十关通过真实界面与工作线程提示完成封箱，新物件齐全、第二三关8步，个人纪录与接下一单正确",
+    "静音与标准/流畅/平面设置刷新保留，流畅降低像素并关闭阴影，平面可通过新关并切回3D，静音期间不发声",
+    "较差成绩不覆盖纪录、刷新不重复计次、通关后撤销与重玩正常；CSV实际下载成功并含提示及重来，取消清除保留记录",
+    "新增杯子茶罐可原生模拟触摸拖入与撤销，五种屏幕不横向溢出，设置可滚动，清除记录保留当前摆放",
+    "禁用存储仍可设置、完成关卡和查看本次记录，无法保存会明确提示"
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "mode": "3d",
+      "moves": 4,
+      "best": 4
+    },
+    {
+      "id": 2,
+      "mode": "3d",
+      "moves": 8,
+      "best": 8
+    },
+    {
+      "id": 3,
+      "mode": "3d",
+      "moves": 8,
+      "best": 8
+    },
+    {
+      "id": 4,
+      "mode": "3d",
+      "moves": 8,
+      "best": 8
+    },
+    {
+      "id": 5,
+      "mode": "3d",
+      "moves": 9,
+      "best": 9
+    },
+    {
+      "id": 6,
+      "mode": "3d",
+      "moves": 8,
+      "best": 8
+    },
+    {
+      "id": 7,
+      "mode": "3d",
+      "moves": 10,
+      "best": 10
+    },
+    {
+      "id": 8,
+      "mode": "3d",
+      "moves": 9,
+      "best": 9
+    },
+    {
+      "id": 9,
+      "mode": "3d",
+      "moves": 10,
+      "best": 10
+    },
+    {
+      "id": 10,
+      "mode": "3d",
+      "moves": 10,
+      "best": 10
+    }
+  ],
+  "layouts": [
+    {
+      "id": 1,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 812,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 2,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 812,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 3,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 812,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 4,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 812,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 5,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 6,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 7,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 8,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 9,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 10,
+      "viewport": 390,
+      "width": 390,
+      "height": 844,
+      "controls": 819.59375,
+      "tray": {
+        "x": 24,
+        "y": 526,
+        "width": 342,
+        "height": 198,
+        "top": 526,
+        "right": 366,
+        "bottom": 724,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 6,
+      "viewport": 320,
+      "width": 320,
+      "height": 568,
+      "controls": 697.1875,
+      "tray": {
+        "x": 18,
+        "y": 435.1875,
+        "width": 284,
+        "height": 174,
+        "top": 435.1875,
+        "right": 302,
+        "bottom": 609.1875,
+        "left": 18
+      },
+      "clipped": []
+    },
+    {
+      "id": 6,
+      "viewport": 360,
+      "width": 360,
+      "height": 640,
+      "controls": 713.1875,
+      "tray": {
+        "x": 18,
+        "y": 437.1875,
+        "width": 324,
+        "height": 188,
+        "top": 437.1875,
+        "right": 342,
+        "bottom": 625.1875,
+        "left": 18
+      },
+      "clipped": []
+    },
+    {
+      "id": 6,
+      "viewport": 430,
+      "width": 430,
+      "height": 932,
+      "controls": 900,
+      "tray": {
+        "x": 24,
+        "y": 590,
+        "width": 382,
+        "height": 222,
+        "top": 590,
+        "right": 406,
+        "bottom": 812,
+        "left": 24
+      },
+      "clipped": []
+    },
+    {
+      "id": 6,
+      "viewport": 1440,
+      "width": 1440,
+      "height": 1000,
+      "controls": 940,
+      "tray": {
+        "x": 529,
+        "y": 630,
+        "width": 382,
+        "height": 222,
+        "top": 630,
+        "right": 911,
+        "bottom": 852,
+        "left": 529
+      },
+      "clipped": []
+    }
+  ],
+  "errors": [],
+  "physicalDeviceAcceptance": false,
+  "passed": true
+}

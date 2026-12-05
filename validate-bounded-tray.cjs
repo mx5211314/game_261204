@@ -67,7 +67,7 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     if (!physical) await context.route('**/vendor/pile3d.bundle.js', route => route.fulfill({ contentType: 'text/javascript', body: 'window.ParcelPile3D={create:()=>null};' }));
     else await context.route('**/vendor/pile3d.bundle.js', route => route.fulfill({ contentType: 'text/javascript', body: pileSource + '\nconst originalCreate=window.ParcelPile3D.create;window.ParcelPile3D.create=options=>(window.__capacityPile=originalCreate(options));' }));
-    const page = await context.newPage(); page.on('pageerror', error => report.errors.push(error.message));
+    const page = await context.newPage(); page.on('pageerror', error => { report.errors.push(error.message); console.error(error.stack); });
     const reference = new Map();
     for (const count of [4, 7, 10]) {
       if (count === 10) await context.route('**/puzzle-rules.js', route => route.fulfill({ contentType: 'text/javascript', body: rulesSource + '\nwindow.ParcelPuzzle.getLevel(2).items.push({id:"camera-copy",type:"camera"},{id:"books-copy",type:"books"},{id:"blocks-copy",type:"blocks"});' }));
