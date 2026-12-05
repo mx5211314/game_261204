@@ -92,4 +92,10 @@
 /* 托盘有固定边界，数量和旋转均不改变所占屏幕空间。 */
 .waiting-area{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:clip}
 .waiting-area .piece{transition:opacity .15s}
+/* 外框就是可操作边界；物品整理和箱内落点使用不同的反馈。 */
+.waiting-area.pile-3d{border-radius:8px;outline:1.5px solid #82946e;outline-offset:-1.5px;background:#eeefdf;box-shadow:inset 0 0 0 5px #d9dfc9,0 3px 0 #a4b18b55}
+.waiting-area.pile-3d.receiving{outline:2px solid #698653;background:#e1ebd2}
+.piece.is-dragging,.waiting-area .piece.is-dragging{opacity:0;transition:none}
+.drag-ghost{transform:none;transition:none;will-change:left,top}
+.packing-grid:has(.drop-preview:not([hidden]):not(.invalid)){outline:2px solid #64814f;outline-offset:1px}
 .fixed-piece{position:absolute;z-index:2;padding:2px;border:0;background:transparent;touch-action:manipulation;cursor:help;border-radius:7px}.fixed-piece img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 2px 1px #4c66613d)}.fixed-piece.obstacle{background:#c56f4a33;box-shadow:0 0 0 2px #b97656 inset}.fixed-piece:focus-visible{outline:2px solid #658987;outline-offset:-3px}.fixed-piece:disabled{opacity:1;cursor:default}

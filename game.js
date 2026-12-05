@@ -309,6 +309,7 @@
     return true;
   }
   function cancelDrag(silent = false) {
+    document.querySelectorAll('.drag-ghost').forEach(ghost => ghost.remove());
     if (!dragging) return;
     const current = dragging;
     dragging = null;
@@ -327,6 +328,7 @@
   }
   function beginPieceDrag(event, button, physical) {
     if (phase !== 'playing' || paused || dragging || event.button > 0) return;
+    document.querySelectorAll('.drag-ghost').forEach(ghost => ghost.remove());
     event.preventDefault();
     stopPileMotion();
     if (!physical) button.focus({ preventScroll: true });
@@ -374,7 +376,7 @@
     if (current.physical) {
       pile3d.drag(event.clientX, event.clientY, !overTray);
       current.ghost.hidden = overTray;
-      if (overTray) { current.candidate = { rearrange: true, valid: true }; clearPreview(); say('松手自然落下；拖出托盘可装箱。'); return; }
+      if (overTray) { current.candidate = { rearrange: true, valid: true }; clearPreview(); say('托盘内只整理；拖进箱内，绿色落点出现后松手。'); return; }
     }
     const left = event.clientX - current.fractionX * width;
     const top = event.clientY - current.fractionY * height;
@@ -383,17 +385,25 @@
     const x = Math.round((left - rect.left) / unitX);
     const y = Math.round((top - rect.top) / unitY);
     const overlaps = left < rect.right && left + width > rect.left && top < rect.bottom && top + height > rect.top;
-    current.candidate = piece.inBox && overTray ? { takeOut: true, valid: true } : { x, y, ...Rules.fits(state, piece.id, x, y) };
+    // 只有指针和整个物品都进入纸箱才允许吸附，箱沿附近留出小量对齐容差。
+    const tolerance = Math.min(5, unitX * .10, unitY * .10);
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    const contained = inside && left >= rect.left - tolerance && top >= rect.top - tolerance && left + width <= rect.right + tolerance && top + height <= rect.bottom + tolerance;
+    const fit = Rules.fits(state, piece.id, x, y);
+    current.candidate = piece.inBox && overTray ? { takeOut: true, valid: true } : { x, y, ...fit, valid: contained && fit.valid, reason: contained ? fit.reason : 'outside' };
     waiting.classList.toggle('receiving', !!current.candidate.takeOut);
     if (current.candidate.takeOut) { clearPreview(); say('松手，把' + piece.name + '先拿出来。'); return; }
     if (overlaps && x > -w && y > -h && x < level.cols && y < level.rows) {
       showPreview(piece, x, y);
+      $('dropPreview').classList.toggle('invalid', !current.candidate.valid);
       if (!current.candidate.valid) say(blockedMessage(current.candidate, current.candidate.reason === 'occupied' ? '这里还有包裹，先给它腾出位置。' : '超出纸箱了，往里挪一点。'), 'warning');
       else say('松手放下' + piece.name + '。', 'good');
     } else { clearPreview(); say('把包裹放进纸箱里。'); }
   }
   function endDrag(event) {
     if (!dragging || event.pointerId !== dragging.pointerId) return;
+    // 松手坐标可能与最后一次 pointermove 不同，不能沿用之前的合法落点。
+    if (dragging.moved) moveDrag(event);
     const current = dragging;
     const moved = current.moved;
     const candidate = current.candidate;
@@ -412,13 +422,7 @@
       if (!commit(next, pieceById(current.id).name + (candidate.takeOut ? '先拿出来了。' : '放好了。'))) { updateControls(); say('还在原来的位置，可以继续调整。'); }
       else if (candidate.takeOut) pile3d?.dropAt(current.id, event.clientX, event.clientY);
     } else {
-      const original = current.button.getBoundingClientRect();
-      if (current.ghost) {
-        current.ghost.classList.add('returning');
-        current.ghost.style.left = original.left + 'px';
-        current.ghost.style.top = original.top + 'px';
-        setTimeout(() => current.ghost.remove(), reducedMotion ? 0 : 240);
-      }
+      current.ghost?.remove();
       current.button.classList.remove('snap-back');
       void current.button.offsetWidth;
       current.button.classList.add('snap-back');
@@ -561,19 +565,11 @@
       if (!commit(next, piece.name + '挪了一格。')) say('这个方向放不下，换个位置试试。', 'warning');
     }
   }
-  grid.addEventListener('click', event => {
-    if (event.target !== grid && event.target !== $('dropPreview')) return;
-    if (!selectedId || paused || phase !== 'playing' || dragging) return;
-    const { rect, unitX, unitY } = boardMetrics();
-    const x = Math.floor((event.clientX - rect.left) / unitX);
-    const y = Math.floor((event.clientY - rect.top) / unitY);
-    const result = Rules.fits(state, selectedId, x, y);
-    if (result.valid) commit(Rules.place(state, selectedId, x, y));
-    else say(blockedMessage(result, '从这里放不下。可以继续拖动调整。'), 'warning');
-  });
+  // 点选仅选中物品；触摸合成的 click 也不能绕过拖放确认。键盘仍使用 Enter 确认。
   window.addEventListener('pointermove', moveDrag, { passive: false });
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', event => { if (dragging && event.pointerId === dragging.pointerId) cancelDrag(); });
+  window.addEventListener('lostpointercapture', event => { if (dragging && event.pointerId === dragging.pointerId) cancelDrag(true); });
   window.addEventListener('blur', () => cancelDrag(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelDrag(true); save(); } });
   window.addEventListener('resize', () => { stopPileMotion(); cancelDrag(true); keyboardPlacement = null; clearPreview(); render(); });

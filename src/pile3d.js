@@ -202,7 +202,7 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
   container.prepend(canvas); container.classList.add('pile-3d');
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-4.9, 4.9, 3, -3, .1, 60);
-  camera.position.set(0, 11, 8.5); camera.lookAt(0, .30, 0);
+  camera.position.set(0, 14, 7); camera.lookAt(0, .55, 0);
   scene.add(new THREE.HemisphereLight(0xfff8e8, 0x6d7e6c, 1.8));
   const sunlight = new THREE.DirectionalLight(0xfff4d9, 2.5); sunlight.position.set(-4, 9, 5);
   sunlight.castShadow = true; sunlight.shadow.mapSize.set(1024, 1024); sunlight.shadow.camera.left = -6; sunlight.shadow.camera.right = 6;
@@ -212,7 +212,7 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
   const tray = new THREE.Group();
   rounded(tray, [8.18, .22, 4.40], [0, -.24, 0], material(0x9eaf8c), .10);
   rounded(tray, [7.96, .14, 4.18], [0, -.10, 0], material(0xe5e5cb), .07);
-  const rim = material(0xb3c3a1);
+  const rim = material(0x8c9e77);
   for (const x of [-4.0, 4.0]) rounded(tray, [.18, .28, 4.34], [x, .02, 0], rim, .08);
   for (const z of [-2.1, 2.1]) rounded(tray, [8.12, .28, .18], [0, .02, z], rim, .08);
   scene.add(tray);
@@ -317,6 +317,45 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     setRay(clientX, clientY);
     return raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), new THREE.Vector3());
   }
+  const worldBack = new THREE.Vector3(0, 0, 1);
+  const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+  function containRecord(r) {
+    const b = r.body;
+    r.mesh.position.copy(b.position); r.mesh.quaternion.copy(b.quaternion); r.mesh.updateMatrixWorld(true);
+    r.box.setFromObject(r.mesh);
+    // 长件的装箱朝向独立保留，浅盘里放不下的竖向姿态平放回来。
+    if (r.box.max.z - r.box.min.z > 4.02 || r.box.max.x - r.box.min.x > 7.72) {
+      b.quaternion.setFromEuler(0, 0, 0); b.angularVelocity.setZero();
+      r.mesh.quaternion.copy(b.quaternion); r.mesh.updateMatrixWorld(true); r.box.setFromObject(r.mesh);
+    }
+    let dx = Math.max(0, -3.86 - r.box.min.x) - Math.max(0, r.box.max.x - 3.86);
+    let dz = Math.max(0, -2.01 - r.box.min.z) - Math.max(0, r.box.max.z - 2.01);
+    // 底板碰撞面在 -.05；留出模型装饰与碰撞体的微小差异，避免每帧抬高后又落下。
+    let dy = Math.max(0, -.08 - r.box.min.y);
+    b.position.x += dx; b.position.y += dy; b.position.z += dz;
+    r.box.translate(new THREE.Vector3(dx, dy, dz));
+    // 堆叠和举起都会改变投影高度，再把完整轮廓留在画布的安全边距内。
+    const margin = Math.max(.06, (camera.top - camera.bottom) * 7 / Math.max(1, height));
+    let low = Infinity, high = -Infinity;
+    for (const x of [r.box.min.x, r.box.max.x]) for (const y of [r.box.min.y, r.box.max.y]) for (const z of [r.box.min.z, r.box.max.z]) {
+      const value = new THREE.Vector3(x, y, z).sub(camera.position).dot(cameraUp);
+      low = Math.min(low, value); high = Math.max(high, value);
+    }
+    const shift = Math.max(0, camera.bottom + margin - low) - Math.max(0, high - camera.top + margin);
+    if (shift) {
+      const projectedZ = worldBack.dot(cameraUp);
+      const nextZ = Math.max(b.position.z - 2.01 - r.box.min.z, Math.min(b.position.z + 2.01 - r.box.max.z, b.position.z + shift / projectedZ));
+      const zShift = nextZ - b.position.z; b.position.z = nextZ; dz += zShift;
+      const remaining = shift - zShift * projectedZ;
+      if (remaining < 0) { const yShift = Math.max(-Math.max(0, r.box.min.y + .08), remaining / cameraUp.y); b.position.y += yShift; dy += yShift; }
+    }
+    if (dx || dy || dz || shift) {
+      if (dx) b.velocity.x = 0;
+      if (dy) b.velocity.y = 0;
+      if (dz || shift) b.velocity.z = 0;
+      b.aabbNeedsUpdate = true;
+    }
+  }
   function syncMeshes() {
     const rect = canvas.getBoundingClientRect(); const layouts = [];
     for (const [id, r] of records) {
@@ -331,7 +370,10 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     }
     const r = records.get(selected);
     selection.visible = !!r && r.mesh.visible && !held;
-    if (selection.visible) { selection.position.set(r.body.position.x, .018, r.body.position.z); selection.scale.set(r.spec.size[0] / 1.25, r.spec.size[2] / 1.25, 1); }
+    if (selection.visible) {
+      selection.position.set((r.box.min.x + r.box.max.x) / 2, .018, (r.box.min.z + r.box.max.z) / 2);
+      selection.scale.set(Math.min(r.box.max.x - r.box.min.x, 3.86 * 2 - 2 * Math.abs(selection.position.x)) / 1.25, Math.min(r.box.max.z - r.box.min.z, 4.02 - 2 * Math.abs(selection.position.z)) / 1.25, 1);
+    }
     onFrame?.(layouts);
   }
   function requestFrame() { dirty = true; if (!disposed && !frame && !document.hidden) frame = requestAnimationFrame(tick); }
@@ -339,9 +381,11 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     frame = 0;
     if (disposed || document.hidden || paused || !width || !height) { previousTime = 0; return; }
     const dt = previousTime ? Math.min((time - previousTime) / 1000, .04) : 1 / 60; previousTime = time;
-    if (held && held.target) {
+    if (held && held.target && !held.outside) {
       const delta = held.target.vsub(held.anchor.position);
-      held.anchor.velocity.copy(delta.scale(Math.min(1 / dt, 32)));
+      const velocity = delta.scale(Math.min(1 / dt, 24));
+      if (velocity.length() > 10) velocity.scale(10 / velocity.length(), velocity);
+      held.anchor.velocity.copy(velocity);
     }
     const moving = held || [...records.values()].some(r => r.body.sleepState !== CANNON.Body.SLEEPING);
     if (moving) {
@@ -351,6 +395,9 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
         if (![b.position.x, b.position.y, b.position.z].every(Number.isFinite) || b.position.y < -.5 || b.position.y > 5.5 || Math.abs(b.position.x) > 5 || Math.abs(b.position.z) > 3) {
           b.position.set(...r.spec.pos); b.velocity.setZero(); b.angularVelocity.setZero(); b.quaternion.setFromEuler(0, 0, 0); b.aabbNeedsUpdate = true;
         }
+        if (b.angularVelocity.length() > 8) b.angularVelocity.scale(8 / b.angularVelocity.length(), b.angularVelocity);
+        if (b.velocity.length() > 9) b.velocity.scale(9 / b.velocity.length(), b.velocity);
+        containRecord(r);
         // 薄物件抵住边界时，求解器会产生亚像素抖动。持续一秒姿态稳定后休眠。
         if (held || b.sleepState === CANNON.Body.SLEEPING || b.velocity.lengthSquared() > .0484) { r.quiet = null; continue; }
         const q = r.quiet;
@@ -359,15 +406,16 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
         else if (time - q.since > 1000) { b.sleep(); r.quiet = null; }
       }
     }
-    if (moving || dirty) { syncMeshes(); renderer.render(scene, camera); framesRendered++; dirty = false; }
+    if (moving || dirty) { syncMeshes(); renderer.clear(true, true, true); renderer.render(scene, camera); framesRendered++; dirty = false; }
     if (moving) { settling = true; requestFrame(); }
     else { previousTime = 0; if (settling || time - lastSaved > 1000) { savePhysical(); lastSaved = time; settling = false; } }
   }
   function resize() {
     width = container.clientWidth; height = Math.max(100, container.clientHeight);
     renderer.setSize(width, height, false);
-    const halfWidth = 4.65; const halfHeight = halfWidth * height / Math.max(1, width);
+    const halfWidth = 4.85; const halfHeight = halfWidth * height / Math.max(1, width);
     camera.left = -halfWidth; camera.right = halfWidth; camera.top = halfHeight; camera.bottom = -halfHeight; camera.updateProjectionMatrix();
+    for (const r of records.values()) containRecord(r);
     syncMeshes(); requestFrame();
   }
   function release({ cancel = false } = {}) {
@@ -376,6 +424,7 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     r.mesh.visible = true; r.body.collisionResponse = true;
     if (cancel) { r.body.position.copy(held.original.position); r.body.quaternion.copy(held.original.quaternion); r.body.velocity.setZero(); r.body.angularVelocity.setZero(); }
     else { r.body.velocity.scale(.35, r.body.velocity); r.body.angularVelocity.scale(.45, r.body.angularVelocity); }
+    containRecord(r);
     r.body.wakeUp(); held = null; requestFrame();
   }
   const api = {
@@ -415,9 +464,15 @@ function create({ container, reducedMotion = false, storageId = 1, storageRevisi
     },
     drag(clientX, clientY, outside = false) {
       if (!held) return;
+      if (outside !== !!held.outside) {
+        held.anchor.velocity.setZero(); held.record.body.velocity.setZero(); held.record.body.angularVelocity.setZero();
+        held.anchor.position.copy(held.record.body.pointToWorldFrame(held.joint.pivotA));
+        held.target.copy(held.anchor.position);
+      }
+      held.outside = outside;
       held.record.mesh.visible = !outside; held.record.body.collisionResponse = !outside;
       const point = screenPoint(clientX, clientY, held.liftY);
-      if (point) held.target.set(Math.max(-3.35, Math.min(3.35, point.x)), held.liftY, Math.max(-1.55, Math.min(1.55, point.z)));
+      if (point && !outside) held.target.set(Math.max(-3.35, Math.min(3.35, point.x)), held.liftY, Math.max(-1.55, Math.min(1.55, point.z)));
       requestFrame();
     },
     release,

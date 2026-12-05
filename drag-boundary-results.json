@@ -1,0 +1,542 @@
+{
+  "checkedOn": "2026-12-05",
+  "checks": [
+    "第三关四种手机尺寸下，模型完整显示且无横向溢出",
+    "点选再误点空箱不会自动装入",
+    "长水壶连续8轮拖向四角并反复跨出托盘，步数不变且无残留拖影",
+    "四次旋转、撤销和5次晃动后模型仍完整且能稳定休眠",
+    "物品有一部分伸出箱沿时，原本四舍五入可吸附的位置也不会误放",
+    "完整进入箱内并出现绿色落点后可正常放入、撤销",
+    "松手坐标突然移出纸箱时重新判定，不沿用上一次绿色落点",
+    "丢失指针捕获时取消拖动，不残留物理抓取或误装箱",
+    "触摸拖入成功，刷新后摆放与撤销历史恢复",
+    "Escape、触摸取消及窗口失焦都会清理拖影和物理抓取",
+    "三关切换与刷新续玩保留，未改动玩家当前浏览器存档",
+    "平面兼容模式仍可拖入与撤销且无残留拖影"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "trayWidth": 284,
+      "trayHeight": 174,
+      "clipped": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "trayWidth": 324,
+      "trayHeight": 188,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 324,
+      "trayHeight": 188,
+      "clipped": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "trayWidth": 342,
+      "trayHeight": 198,
+      "clipped": []
+    }
+  ],
+  "errors": [],
+  "physicalDeviceAcceptance": false,
+  "passed": true
+}
